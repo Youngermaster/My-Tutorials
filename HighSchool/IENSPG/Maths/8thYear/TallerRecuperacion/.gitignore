@@ -1,4 +1,8 @@
+# Build output (regenerate with ./build.sh)
 build/
 verificacion/.lake/
 *.fdb_latexmk
 *.synctex.gz
+
+# The compiled solution IS versioned, so it can be reviewed without building
+!main.pdf
