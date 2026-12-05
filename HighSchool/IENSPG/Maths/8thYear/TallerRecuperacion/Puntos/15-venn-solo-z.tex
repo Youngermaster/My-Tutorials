@@ -1,0 +1,70 @@
+% Punto 15 — Diagrama de Venn: solo Z (Writer B). Usa la información común y la figura del punto 13.
+\punto{15}{Diagrama de Venn: solo Z}
+
+\begin{enunciado}
+¿Cuántas personas prefieren \textbf{solo} el chicle Z?
+\end{enunciado}
+Usamos la información común del punto~\ref{punto:13} y el diagrama de la \cref{fig:p13}.
+
+\bloque{Conceptos clave}
+\begin{itemize}
+  \item \textbf{``Solo Z''} ($z_s$): personas que están en Z pero no en X ni en Y.
+  \item Para Z el enunciado \emph{no} da el total $n(Z)$, así que no podemos hacer lo mismo que en
+    los puntos 13 y 14. Usamos el total de la encuesta: \textbf{cada una de las 120 personas está
+    en exactamente una de las ocho regiones} del diagrama (las siete regiones dentro de los
+    círculos y la región de afuera). Por eso las ocho regiones suman $120$.
+\end{itemize}
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Las ocho regiones.} De la \cref{fig:p13} y de los puntos anteriores:
+    \begin{center}
+    \begin{tabular}{lr}
+      \toprule
+      \textbf{Región} & \textbf{Personas} \\
+      \midrule
+      Fuera de los tres círculos       & $20$ \\
+      Solo X ($x_s$, punto 13)          & $22$ \\
+      Solo Y ($y_s$, punto 14)          & $7$ \\
+      Solo Z ($z_s$)                    & $?$ \\
+      X y Y, pero no Z                  & $10$ \\
+      X y Z, pero no Y                  & $20$ \\
+      Y y Z, pero no X                  & $15$ \\
+      X, Y y Z                          & $8$ \\
+      \midrule
+      \textbf{Total de la encuesta}     & $\mathbf{120}$ \\
+      \bottomrule
+    \end{tabular}
+    \end{center}
+  \item \textbf{Planteamos la ecuación} con la suma de las ocho regiones:
+    \begin{align*}
+      20 + 22 + 7 + z_s + 10 + 20 + 15 + 8 &= 120 && \text{(las 8 regiones suman el total)}\\
+      z_s + 102 &= 120 && \text{(sumamos los datos conocidos)}\\
+      z_s + 102 - 102 &= 120 - 102 && \text{(restamos } 102 \text{ en ambos lados)}\\
+      z_s &= 18.
+    \end{align*}
+    La suma de los datos conocidos, paso a paso: $20 + 22 = 42$; $42 + 7 = 49$; $49 + 10 = 59$;
+    $59 + 20 = 79$; $79 + 15 = 94$; $94 + 8 = 102$.
+\end{enumerate}
+
+\bloque{Verificación}
+Con $z_s = 18$ sumamos las ocho regiones en otro orden (primero las de adentro y al final la de
+afuera):
+\[
+  \underbrace{22 + 7 + 18}_{\text{solo una marca}\ =\ 47}
+  + \underbrace{10 + 20 + 15}_{\text{exactamente dos}\ =\ 45}
+  + \underbrace{8}_{\text{las tres}}
+  + \underbrace{20}_{\text{ninguna}}
+  = 47 + 45 + 8 + 20 = 120. \ \checkmark
+\]
+Como subproducto, el total de personas que prefieren Z (con o sin otras marcas) es
+\[
+  n(Z) = \underbrace{18}_{\text{solo Z}} + \underbrace{20}_{\text{X y Z}}
+       + \underbrace{8}_{\text{las tres}} + \underbrace{15}_{\text{Y y Z}} = 61 .
+\]
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$18$ personas prefieren \textbf{solo} el chicle Z.
+\end{respuesta}

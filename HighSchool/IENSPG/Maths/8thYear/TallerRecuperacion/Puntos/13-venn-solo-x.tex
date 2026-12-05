@@ -1,0 +1,89 @@
+% Punto 13 — Diagrama de Venn: solo X (Writer B). Contiene la información común de 13–15 y la figura.
+\punto{13}{Diagrama de Venn: solo X}
+
+\begin{enunciado}
+Responde las preguntas 13 a la 15 con base en la siguiente información.
+
+El siguiente diagrama de Venn Euler muestra algunos resultados de una encuesta que se aplicó a
+\textbf{120} personas sobre su preferencia por tres marcas de chicle X, Y y Z.
+Si \textbf{60} personas prefieren el chicle X y 40 prefieren el chicle Y.
+
+\medskip
+¿Cuántas personas prefieren \textbf{solo} el chicle X?
+\end{enunciado}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[x=1cm, y=1cm, line width=0.9pt,
+      dato/.style={font=\bfseries\small},
+      incog/.style={font=\small, text=Red-joyful}]
+    % Universo
+    \draw[line width=0.6pt] (0.7,0.2) rectangle (8.6,5.76);
+    \node[font=\bfseries\itshape] at (0.38,5.62) {U};
+    % Conjuntos
+    \draw[blue!45!black]          (3.14,3.90) ellipse [x radius=2.14, y radius=1.70];
+    \draw[brown!80!red] (6.24,3.96) ellipse [x radius=2.00, y radius=1.76];
+    \draw[green!50!black]         (4.60,2.16) ellipse [x radius=2.16, y radius=1.60];
+    \node[font=\bfseries\itshape] at (1.40,5.15) {X};
+    \node[font=\bfseries\itshape] at (8.00,5.15) {Y};
+    \node[font=\bfseries\itshape] at (2.80,0.70) {Z};
+    % Datos del diagrama original
+    \node[dato] at (4.62,4.30) {10};
+    \node[dato] at (4.66,3.18) {8};
+    \node[dato] at (3.45,3.00) {20};
+    \node[dato] at (5.90,2.90) {15};
+    \node[dato, font=\bfseries\itshape\small] at (7.75,1.05) {20};
+    % Regiones vacías en el original (incógnitas)
+    \node[incog] at (2.30,4.20) {$x_s = {?}$};
+    \node[incog] at (6.85,4.30) {$y_s = {?}$};
+    \node[incog] at (4.60,1.25) {$z_s = {?}$};
+  \end{tikzpicture}
+  \caption{Diagrama de la encuesta (redibujado). Las regiones ``solo X'', ``solo Y'' y ``solo Z''
+    están vacías en el original; aquí se marcan en rojo con sus incógnitas $x_s$, $y_s$, $z_s$.}
+  \label{fig:p13}
+\end{figure}
+
+\bloque{Conceptos clave}
+\begin{itemize}
+  \item \textbf{Cómo se lee el diagrama.} Cada número está escrito en una \emph{región}, y cuenta
+    solo a las personas que están exactamente en esa región. Por ejemplo, el $10$ son las personas
+    que prefieren X y Y pero \emph{no} Z; el $8$ son las que prefieren las tres marcas; el $20$
+    de afuera son las personas que no prefieren ninguna de las tres.
+  \item \textbf{``Solo X''.} Una persona prefiere \emph{solo} el chicle X si está dentro del
+    círculo X pero \emph{no} está dentro de Y ni dentro de Z. En el diagrama es la parte de X que
+    no se cruza con ningún otro círculo; la llamamos $x_s$. (Del mismo modo $y_s$ = solo Y y
+    $z_s$ = solo Z.)
+  \item \textbf{``Prefieren X'' (sin la palabra solo)} son \emph{todas} las personas dentro del
+    círculo X, incluidas las que también prefieren otra marca. Ese total se escribe $n(X)$.
+\end{itemize}
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Separamos el círculo X en sus cuatro regiones.} Dentro de X hay:
+    \begin{itemize}
+      \item solo X: $x_s$ (desconocido);
+      \item X y Y, pero no Z: $10$;
+      \item X, Y y Z (las tres): $8$;
+      \item X y Z, pero no Y: $20$.
+    \end{itemize}
+  \item \textbf{Planteamos la ecuación.} El enunciado dice que $60$ personas prefieren X, o sea
+    $n(X) = 60$. Ese total es la suma de las cuatro regiones:
+    \begin{align*}
+      x_s + 10 + 8 + 20 &= 60 && \text{(las 4 regiones de X suman } n(X)\text{)}\\
+      x_s + 38          &= 60 && \text{(sumamos los datos: } 10 + 8 + 20 = 38\text{)}\\
+      x_s + 38 - 38     &= 60 - 38 && \text{(restamos } 38 \text{ en ambos lados)}\\
+      x_s               &= 22.
+    \end{align*}
+    Restar $38$ en los dos lados mantiene la igualdad; eso es lo que en clase se llama
+    ``pasar el $38$ a restar''.
+\end{enumerate}
+
+\bloque{Verificación}
+Sumamos otra vez las cuatro regiones de X con el valor encontrado:
+$22 + 10 + 8 + 20 = 60$, que es exactamente el número de personas que prefieren X. \checkmark
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$22$ personas prefieren \textbf{solo} el chicle X.
+\end{respuesta}

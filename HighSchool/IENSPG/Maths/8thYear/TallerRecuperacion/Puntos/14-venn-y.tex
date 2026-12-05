@@ -1,0 +1,53 @@
+% Punto 14 — Diagrama de Venn: chicle Y (Writer B). Usa la información común y la figura del punto 13.
+\punto{14}{Diagrama de Venn: chicle Y}
+
+\begin{enunciado}
+¿Cuántas personas prefieren el chicle Y?
+\end{enunciado}
+Usamos la información común del punto~\ref{punto:13} y el diagrama de la \cref{fig:p13}.
+
+\bloque{Conceptos clave}
+\begin{itemize}
+  \item \textbf{``Prefieren Y''} son \emph{todas} las personas dentro del círculo Y: las que
+    prefieren solo Y y también las que prefieren Y junto con otra marca. Ese total es $n(Y)$.
+  \item \textbf{``Solo Y''} ($y_s$) son las personas que están en Y pero no en X ni en Z.
+    Este número no lo pregunta el punto~14 tal como está escrito, pero lo necesitamos en el
+    punto~15, así que también lo calculamos.
+\end{itemize}
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Respuesta a la pregunta tal como está escrita.} La pregunta no dice ``solo''.
+    El enunciado común dice: ``40 prefieren el chicle Y''. Por lo tanto
+    \[
+      n(Y) = 40 \qquad \text{(dato del enunciado).}
+    \]
+  \item \textbf{Cálculo de solo Y.} El círculo Y tiene cuatro regiones: solo Y ($y_s$),
+    X y Y sin Z ($10$), las tres marcas ($8$) e Y y Z sin X ($15$). Su suma es $n(Y) = 40$:
+    \begin{align*}
+      y_s + 10 + 8 + 15 &= 40 && \text{(las 4 regiones de Y suman } n(Y)\text{)}\\
+      y_s + 33          &= 40 && \text{(sumamos los datos: } 10 + 8 + 15 = 33\text{)}\\
+      y_s + 33 - 33     &= 40 - 33 && \text{(restamos } 33 \text{ en ambos lados)}\\
+      y_s               &= 7.
+    \end{align*}
+\end{enumerate}
+
+\bloque{Verificación}
+Con $y_s = 7$, las regiones de Y suman $7 + 10 + 8 + 15 = 40$, que coincide con el dato
+``40 prefieren Y''~\checkmark. Además $7 \ge 0$, así que los datos del diagrama son coherentes
+con ese $40$ (no sobran personas).
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$40$ personas prefieren el chicle Y (dato del enunciado).
+De ellas, $7$ prefieren \textbf{solo} el chicle Y.
+\end{respuesta}
+
+\begin{nota}
+Las preguntas 13 y 15 dicen ``\textbf{solo}'' y la 14 no. Leída al pie de la letra, la pregunta 14
+se responde directamente con el dato $40$. Es probable que el docente quisiera preguntar
+``¿cuántas personas prefieren \emph{solo} el chicle Y?'', en paralelo con las otras dos; en ese
+caso la respuesta es $7$. Dejamos las dos respuestas claras: \textbf{$40$ prefieren Y} (respuesta
+literal) y \textbf{$7$ prefieren solo Y}.
+\end{nota}

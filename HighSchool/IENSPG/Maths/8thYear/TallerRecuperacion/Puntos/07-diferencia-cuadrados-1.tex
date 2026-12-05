@@ -1,0 +1,76 @@
+% Punto 7 — Diferencia de cuadrados I
+\punto{7}{Diferencia de cuadrados (I)}
+
+\begin{enunciado}
+Factorizar por diferencia de cuadrados $36a^2 - 64b^2$:
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{propiedad}[Diferencia de cuadrados]
+Para cualesquiera expresiones $p$ y $q$:
+\[
+  p^2 - q^2 = (p - q)(p + q).
+\]
+\end{propiedad}
+\textbf{¿Por qué es cierto?} Multiplicamos el lado derecho con la propiedad distributiva:
+\begin{align*}
+  (p - q)(p + q) &= p\cdot p + p\cdot q - q\cdot p - q\cdot q && \text{(cada término por cada término)}\\
+                 &= p^2 + pq - pq - q^2 && \text{($q\cdot p = p\cdot q$)}\\
+                 &= p^2 - q^2 && \text{($pq - pq = 0$)}
+\end{align*}
+\textbf{¿Cómo reconocer un cuadrado perfecto?} Un término es un cuadrado perfecto si su
+coeficiente es un cuadrado ($1, 4, 9, 16, 25, 36, 49, 64, \dots$) y cada letra tiene exponente
+par. Su raíz se saca por partes: raíz del número y exponente dividido entre $2$.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Es una resta de dos términos}, así que buscamos la forma $p^2 - q^2$.
+  \item \textbf{Raíz del primer término:} $\sqrt{36} = 6$ (porque $6\cdot 6 = 36$) y
+        $a^2 = a\cdot a$. Entonces $36a^2 = 6a\cdot 6a = (6a)^2$ y $p = 6a$.
+  \item \textbf{Raíz del segundo término:} $\sqrt{64} = 8$ (porque $8\cdot 8 = 64$) y
+        $b^2 = b\cdot b$. Entonces $64b^2 = 8b\cdot 8b = (8b)^2$ y $q = 8b$.
+  \item \textbf{Aplicamos la fórmula:}
+        \begin{align*}
+          36a^2 - 64b^2 &= (6a)^2 - (8b)^2 && \text{(escribimos cada término como cuadrado)}\\
+                        &= (6a - 8b)(6a + 8b) && \text{(diferencia de cuadrados)}
+        \end{align*}
+  \item \textbf{¿Se puede seguir factorizando?} Sí: $6$ y $8$ son pares, así que cada
+        paréntesis tiene factor común $2$:
+        \[
+          6a - 8b = 2(3a - 4b) \qquad\text{y}\qquad 6a + 8b = 2(3a + 4b).
+        \]
+        Por lo tanto
+        \begin{align*}
+          (6a - 8b)(6a + 8b) &= 2(3a - 4b)\cdot 2(3a + 4b) && \text{(factor común en cada paréntesis)}\\
+                             &= 4(3a - 4b)(3a + 4b) && \text{($2\cdot 2 = 4$)}
+        \end{align*}
+        Dentro de $3a - 4b$ y $3a + 4b$ ya no hay factor común ($\operatorname{MCD}(3,4) = 1$ y no
+        comparten letras), y son binomios de grado uno: la factorización está completa.
+\end{enumerate}
+
+\bloque{Verificación}
+Multiplicamos la forma completa:
+\begin{align*}
+  4(3a - 4b)(3a + 4b) &= 4\bigl[(3a)^2 - (4b)^2\bigr] && \text{(diferencia de cuadrados)}\\
+                      &= 4\bigl(9a^2 - 16b^2\bigr) && \\
+                      &= 36a^2 - 64b^2 && \text{(propiedad distributiva)}
+\end{align*}
+Y también la primera forma: $(6a - 8b)(6a + 8b) = 36a^2 + 48ab - 48ab - 64b^2 = 36a^2 - 64b^2$.
+Ambas dan la expresión original.
+
+Otro camino que lleva a lo mismo: sacar primero el factor común $4$, porque
+$36 = 4\cdot 9$ y $64 = 4\cdot 16$:
+$36a^2 - 64b^2 = 4(9a^2 - 16b^2) = 4(3a - 4b)(3a + 4b)$.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$36a^2 - 64b^2 = (6a - 8b)(6a + 8b) = 4(3a - 4b)(3a + 4b)$
+\end{respuesta}
+
+\begin{nota}
+Las dos formas son correctas e iguales entre sí. La primera, $(6a - 8b)(6a + 8b)$, es lo que
+pide el enunciado: aplicar la diferencia de cuadrados. La segunda, $4(3a - 4b)(3a + 4b)$, es
+la factorización \emph{completa}, porque además saca el factor común $4$ que quedaba
+escondido en los paréntesis. Si el docente pide ``factorizar completamente'', se usa la segunda.
+\end{nota}

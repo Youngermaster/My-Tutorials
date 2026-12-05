@@ -1,0 +1,121 @@
+% Punto 21 — Conjuntos numéricos: la afirmación verdadera
+\punto{21}{Conjuntos numéricos: la afirmación verdadera}
+
+\begin{enunciado}
+De las siguientes afirmaciones la única verdadera es
+\begin{enumerate}[label=\alph*.]
+  \item Todos los números reales son racionales
+  \item Todos los números reales son irracionales
+  \item Los números racionales e irracionales conforman los reales
+  \item Los números enteros, contiene los naturales, el cero y los racionales
+\end{enumerate}
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{itemize}
+  \item $\mathbb{N}$, los \textbf{naturales}: $1, 2, 3, \dots$ (los de contar).
+  \item $\mathbb{Z}$, los \textbf{enteros}: los naturales, el cero y los negativos de los naturales:
+  $\dots, -2, -1, 0, 1, 2, \dots$
+  \item $\mathbb{Q}$, los \textbf{racionales}: los números que se pueden escribir como una fracción
+  $\dfrac{p}{q}$ con $p$ y $q$ enteros y $q \neq 0$.
+  \item $\mathbb{R}$, los \textbf{reales}: todos los números de la recta numérica.
+\end{itemize}
+
+\begin{definicion}
+Un número \textbf{irracional} es un número real que \emph{no} es racional, es decir, que \emph{no} se
+puede escribir como $\dfrac{p}{q}$ con $p, q$ enteros y $q \neq 0$. Al conjunto de los irracionales lo
+llamamos $\mathbb{I}$. Ejemplos: $\sqrt{2}$, $\sqrt{5}$, $\pi$, $e$.
+\end{definicion}
+
+Estos conjuntos están ``uno dentro del otro'': $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$,
+y los irracionales ocupan, dentro de $\mathbb{R}$, todo lo que \emph{no} está en $\mathbb{Q}$
+(\cref{fig:p21}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[font=\small]
+    % R: todo el rectángulo, dividido en Q (izquierda) e I (derecha)
+    \fill[Red-joyful!4] (0,0) rectangle (7.6,6);
+    \fill[orange!10] (7.6,0) rectangle (11.4,6);
+    \draw[thick] (0,0) rectangle (11.4,6);
+    \draw[thick] (7.6,0) -- (7.6,6);
+    \node[anchor=south west] at (0,6.05) {\large$\mathbb{R}$ (reales)};
+    \node[anchor=north west] at (0.1,5.9) {$\mathbb{Q}$ (racionales)};
+    \node[anchor=north west] at (7.7,5.9) {$\mathbb{I}$ (irracionales)};
+    % Z y N
+    \draw[thick, fill=blue!8] (3.5,2.75) ellipse (3.0 and 2.05);
+    \draw[thick, fill=green!12] (2.6,2.4) ellipse (1.7 and 1.2);
+    \node at (3.5,4.4) {$\mathbb{Z}$ (enteros)};
+    \node at (2.6,3.05) {$\mathbb{N}$ (naturales)};
+    % ejemplos
+    \node at (2.6,2.2) {$1 \quad 2 \quad 3 \quad 50$};
+    \node at (5.15,2.8) {$0$};
+    \node at (5.3,2.0) {${-2} \quad {-7}$};
+    \node at (1.0,0.45) {$\tfrac{1}{2}$};
+    \node at (6.9,4.9) {$-\tfrac{3}{4}$};
+    \node at (6.7,0.45) {$0{,}333\ldots$};
+    \node at (9.5,3.9) {$\sqrt{2} \qquad \pi$};
+    \node at (9.5,2.4) {$\sqrt{5} \qquad e$};
+    \node at (9.5,1.0) {$-\sqrt{3}$};
+  \end{tikzpicture}
+  \caption{Los conjuntos numéricos: $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$,
+  y $\mathbb{I}$ al lado de $\mathbb{Q}$, sin números en común. Cada región tiene algunos números de ejemplo.}
+  \label{fig:p21}
+\end{figure}
+
+\bloque{Solución paso a paso}
+Analizamos cada opción.
+\begin{enumerate}[label=\textbf{\textcolor{Red-joyful}{\alph*)}}]
+  \item \textbf{``Todos los números reales son racionales'': FALSA.} Para mostrar que un
+  ``todos'' es falso basta \emph{un} contraejemplo. El número $\sqrt{2}$ es real (es la longitud de la
+  diagonal de un cuadrado de lado $1$) y \emph{no} es racional, como se demuestra en el
+  punto~\ref{punto:23}. Luego no todos los reales son racionales.
+
+  \item \textbf{``Todos los números reales son irracionales'': FALSA.} Contraejemplo: el número $1$ es
+  real y es racional, porque $1 = \dfrac{1}{1}$ (cociente de enteros con denominador distinto de cero).
+  Como es racional, por la definición \emph{no} es irracional.
+
+  \item \textbf{``Los números racionales e irracionales conforman los reales'': VERDADERA.} Tomemos
+  cualquier número real $x$. Solo hay dos posibilidades:
+  \begin{itemize}
+    \item o $x$ se puede escribir como fracción de enteros, y entonces $x \in \mathbb{Q}$;
+    \item o no se puede, y entonces, por la definición de irracional, $x \in \mathbb{I}$.
+  \end{itemize}
+  No hay una tercera opción, y tampoco pueden pasar las dos a la vez (un irracional es justamente un
+  real que \emph{no} es racional). En símbolos:
+  \[
+    \mathbb{R} = \mathbb{Q} \cup \mathbb{I}
+    \qquad\text{y}\qquad
+    \mathbb{Q} \cap \mathbb{I} = \varnothing .
+  \]
+  Es decir, juntando racionales e irracionales se obtienen \emph{todos} los reales, y ningún número
+  está en los dos conjuntos.
+
+  \item \textbf{``Los números enteros contienen los naturales, el cero y los racionales'': FALSA.}
+  Es cierto que $\mathbb{Z}$ contiene a los naturales y al cero (y también a los negativos), pero
+  \emph{no} contiene a todos los racionales. Contraejemplo: $\dfrac{1}{2}$ es racional y \emph{no} es
+  entero, porque está entre $0$ y $1$ y no hay ningún entero entre $0$ y $1$. La relación correcta es
+  al revés: los enteros están dentro de los racionales, $\mathbb{Z} \subset \mathbb{Q}$, porque todo
+  entero $n$ se escribe como $n = \dfrac{n}{1}$.
+\end{enumerate}
+
+\bloque{Verificación}
+El enunciado dice que hay una \emph{única} afirmación verdadera. Efectivamente encontramos un
+contraejemplo para a), b) y d), y una justificación general (por definición) para c): exactamente una
+opción es verdadera, lo cual es coherente con la pregunta. La \cref{fig:p21} muestra lo mismo: el
+rectángulo $\mathbb{R}$ queda completamente cubierto por las dos partes $\mathbb{Q}$ e $\mathbb{I}$,
+que no se superponen.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+\textbf{c.} Los números racionales e irracionales conforman los reales:
+$\mathbb{R} = \mathbb{Q} \cup \mathbb{I}$, con $\mathbb{Q} \cap \mathbb{I} = \varnothing$.
+\end{respuesta}
+
+\begin{nota}
+Algunos textos incluyen el $0$ en los naturales y otros no. La opción d) nombra ``los naturales, el
+cero'' por separado, así que el taller usa la convención $\mathbb{N} = \{1, 2, 3, \dots\}$, que es la
+que seguimos aquí. Con cualquiera de las dos convenciones la respuesta es la misma, porque la opción d)
+es falsa por los racionales, no por el cero.
+\end{nota}

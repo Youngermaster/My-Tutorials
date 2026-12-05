@@ -1,0 +1,109 @@
+% Punto 2 — Teorema de Pitágoras: la letra N
+\punto{2}{Teorema de Pitágoras: la letra N}
+
+\begin{enunciado}
+Una letra ``N'' se ha construido con tres listones de madera; los listones verticales miden
+20~cm y están separados 15~cm. ¿Cuánto mide el listón diagonal?
+\end{enunciado}
+
+El taller no trae dibujo para este punto; lo construimos a partir de los datos
+(\cref{fig:p2}). Tomamos cada listón como un segmento (sin grosor) y el listón diagonal va del
+extremo de arriba de un listón vertical al extremo de abajo del otro, como en la letra N.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=1.05]
+    \coordinate (P) at (0,4);   % arriba del listón izquierdo
+    \coordinate (Q) at (0,0);   % abajo del listón izquierdo
+    \coordinate (R) at (3,0);   % abajo del listón derecho
+    \coordinate (S) at (3,4);   % arriba del listón derecho
+    % Triángulo rectángulo sombreado
+    \fill[Red-joyful!15] (P) -- (Q) -- (R) -- cycle;
+    % Línea del suelo (separación entre los listones)
+    \draw[gray, dashed, line width=0.8pt] (Q) -- (R);
+    % Los tres listones de la N
+    \draw[brown!70!black, line width=4pt, line cap=round] (Q) -- (P);
+    \draw[brown!70!black, line width=4pt, line cap=round] (R) -- (S);
+    \draw[brown!70!black, line width=4pt, line cap=round] (P) -- (R);
+    % Ángulo recto en Q
+    \draw[line width=0.6pt] (0.32,0) -- (0.32,0.32) -- (0,0.32);
+    % Cotas
+    \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, line width=0.5pt] (-0.6,0) -- node[left] {$20$~cm} (-0.6,4);
+    \draw[gray, line width=0.3pt] (-0.75,0) -- (-0.15,0) (-0.75,4) -- (-0.15,4);
+    \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, line width=0.5pt] (0,-0.6) -- node[below] {$15$~cm} (3,-0.6);
+    \draw[gray, line width=0.3pt] (0,-0.75) -- (0,-0.15) (3,-0.75) -- (3,-0.15);
+    \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, line width=0.5pt] (3.6,0) -- node[right] {$20$~cm} (3.6,4);
+    \draw[gray, line width=0.3pt] (3.15,0) -- (3.75,0) (3.15,4) -- (3.75,4);
+    % Etiquetas
+    \node[above left] at (P) {$P$};
+    \node[below left] at (Q) {$Q$};
+    \node[below right] at (R) {$R$};
+    \node[above right] at (S) {$S$};
+    \node[fill=white, inner sep=1.5pt] at (1.85,2.35) {$c$};
+  \end{tikzpicture}
+  \caption{La letra N con sus tres listones (marrón). El triángulo sombreado $PQR$ es
+  rectángulo en $Q$: sus catetos miden $20$~cm y $15$~cm, y su hipotenusa $c$ es el listón
+  diagonal.}
+  \label{fig:p2}
+\end{figure}
+
+\bloque{Conceptos clave}
+\begin{teorema}[de Pitágoras]
+En todo triángulo rectángulo, el cuadrado de la hipotenusa (el lado opuesto al ángulo recto) es
+igual a la suma de los cuadrados de los catetos: $c^2 = a^2 + b^2$. Por eso
+$c = \sqrt{a^2 + b^2}$ (ver Fórmulas).
+\end{teorema}
+Para usarlo necesitamos primero \emph{encontrar} un triángulo rectángulo en la figura y saber
+cuáles son sus catetos.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Encontramos el triángulo rectángulo.} Llamamos $P$ y $Q$ a los extremos de
+  arriba y de abajo del listón izquierdo, y $R$ al extremo de abajo del listón derecho
+  (\cref{fig:p2}). El listón diagonal es el segmento $PR$. Los tres puntos forman el triángulo
+  $PQR$.
+
+  \item \textbf{¿Por qué el ángulo en $Q$ es recto?} Los listones son \emph{verticales}, así
+  que son perpendiculares a la línea horizontal $QR$ que une sus extremos de abajo (el
+  ``suelo''). Por eso el ángulo $\angle PQR$ mide $90^\circ$. Además, como los dos listones
+  verticales son paralelos, la separación entre ellos se mide justamente sobre esa
+  perpendicular: $QR = 15$~cm.
+
+  \item \textbf{Identificamos catetos e hipotenusa.}
+  \begin{itemize}
+    \item Catetos (los lados que forman el ángulo recto): $PQ = 20$~cm (el listón vertical) y
+    $QR = 15$~cm (la separación).
+    \item Hipotenusa (el lado opuesto al ángulo recto): $PR = c$, el listón diagonal.
+  \end{itemize}
+
+  \item \textbf{Aplicamos el teorema de Pitágoras.}
+  \begin{align*}
+    c^2 &= 20^2 + 15^2 && \text{(teorema de Pitágoras en el triángulo } PQR\text{)}\\
+        &= 400 + 225   && \text{(} 20^2 = 20\cdot 20 = 400 \text{ y } 15^2 = 15\cdot 15 = 225\text{)}\\
+        &= 625         && \text{(se suma)}
+  \end{align*}
+
+  \item \textbf{Sacamos la raíz cuadrada.} Buscamos el número positivo que elevado al cuadrado
+  da $625$ (positivo, porque es una longitud):
+  \[
+    c = \sqrt{625} = 25 \qquad \text{porque } 25 \cdot 25 = 625.
+  \]
+\end{enumerate}
+
+\bloque{Verificación}
+\begin{itemize}
+  \item Comprobamos el cuadrado: $25^2 = 25 \cdot 25 = 625 = 400 + 225 = 20^2 + 15^2$.
+  \checkmark
+  \item Otra forma de verlo: los lados $15$, $20$ y $25$ son el famoso triángulo $3$--$4$--$5$
+  multiplicado por $5$, pues $15 = 3\cdot5$, $20 = 4\cdot5$ y $25 = 5\cdot5$. Como
+  $3^2 + 4^2 = 9 + 16 = 25 = 5^2$, al multiplicar todos los lados por $5$ la igualdad se
+  mantiene.
+  \item Tiene sentido: la hipotenusa es el lado más largo ($25 > 20$), pero menor que la suma de
+  los catetos ($25 < 20 + 15 = 35$).
+\end{itemize}
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+El listón diagonal mide $25$~cm.
+\end{respuesta}

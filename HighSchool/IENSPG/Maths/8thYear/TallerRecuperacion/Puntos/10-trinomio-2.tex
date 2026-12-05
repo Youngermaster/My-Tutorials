@@ -1,0 +1,60 @@
+% Punto 10 — Trinomio x^2 + bx + c (II)
+\punto{10}{Trinomio $x^2+bx+c$ (II)}
+
+\begin{enunciado}
+El trinomio $x^2 - 8x + 12$ se puede expresar como:
+\end{enunciado}
+
+\bloque{Conceptos clave}
+Como en el punto~\ref{punto:9}: $(x + m)(x + n) = x^2 + (m + n)x + mn$. Para factorizar
+$x^2 + bx + c$ buscamos dos enteros con \textbf{producto $c$} y \textbf{suma $b$}.
+
+Una pista con los signos: si el producto es \emph{positivo}, los dos números tienen el
+\emph{mismo} signo; si además la suma es \emph{negativa}, los dos son \emph{negativos}.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Identificamos} $b = -8$ y $c = 12$. Buscamos $m\cdot n = 12$ y $m + n = -8$.
+        Como el producto es positivo y la suma negativa, los dos números son negativos.
+  \item \textbf{Listamos las parejas de enteros cuyo producto es $12$} (con ambos signos,
+        para ver que las positivas no sirven):
+        \begin{center}
+        \begin{tabular}{cccc}
+          \toprule
+          $m$ & $n$ & Producto $m\cdot n$ & Suma $m + n$ \\
+          \midrule
+          $1$  & $12$  & $12$ & $13$ \\
+          $2$  & $6$   & $12$ & $8$ \\
+          $3$  & $4$   & $12$ & $7$ \\
+          $-1$ & $-12$ & $12$ & $-13$ \\
+          $-2$ & $-6$  & $12$ & $\boldsymbol{-8}$ \ $\checkmark$ \\
+          $-3$ & $-4$  & $12$ & $-7$ \\
+          \bottomrule
+        \end{tabular}
+        \end{center}
+  \item \textbf{Solo $-2$ y $-6$ cumplen:} $(-2)(-6) = 12$ y $(-2) + (-6) = -8$.
+  \item \textbf{Escribimos la factorización:} sumar $-2$ es lo mismo que restar $2$, así que
+        \[
+          x^2 - 8x + 12 = \bigl(x + (-2)\bigr)\bigl(x + (-6)\bigr) = (x - 2)(x - 6).
+        \]
+\end{enumerate}
+
+\bloque{Verificación}
+\textbf{Multiplicando:}
+\begin{align*}
+  (x - 2)(x - 6) &= x\cdot x - 6\cdot x - 2\cdot x + (-2)(-6) && \text{(propiedad distributiva)}\\
+                 &= x^2 - 6x - 2x + 12 && \text{(menos por menos da más)}\\
+                 &= x^2 - 8x + 12 && \text{($-6x - 2x = -8x$)}
+\end{align*}
+\textbf{Con un número:} para $x = 1$,
+\[
+  x^2 - 8x + 12 = 1 - 8 + 12 = 5
+  \qquad\text{y}\qquad
+  (x - 2)(x - 6) = (-1)(-5) = 5. \quad\checkmark
+\]
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$x^2 - 8x + 12 = (x - 2)(x - 6)$
+\end{respuesta}

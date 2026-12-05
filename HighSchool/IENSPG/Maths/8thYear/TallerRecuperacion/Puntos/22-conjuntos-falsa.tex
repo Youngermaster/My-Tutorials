@@ -1,0 +1,63 @@
+% Punto 22 — Conjuntos numéricos: la afirmación falsa
+\punto{22}{Conjuntos numéricos: la afirmación falsa}
+
+\begin{enunciado}
+De las siguientes afirmaciones sobre conjuntos numéricos, ¿cuál es falsa?
+\begin{enumerate}[label=\alph*.]
+  \item No todos los enteros son racionales
+  \item Todo número racional es real
+  \item Los números naturales son números reales
+  \item un número no puede ser al mismo tiempo irracional y racional
+\end{enumerate}
+\end{enunciado}
+
+\bloque{Conceptos clave}
+Usamos las mismas definiciones del punto~\ref{punto:21} y la \cref{fig:p21}:
+\[
+  \mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R},
+  \qquad
+  \mathbb{R} = \mathbb{Q} \cup \mathbb{I},
+  \qquad
+  \mathbb{Q} \cap \mathbb{I} = \varnothing .
+\]
+Recordemos que un número es \textbf{racional} si se puede escribir como $\dfrac{p}{q}$ con $p, q$
+enteros y $q \neq 0$, y que \textbf{irracional} significa ``real que no es racional''.
+
+Además, si $A \subset B$ y $B \subset C$, entonces $A \subset C$: si cada elemento de $A$ está en $B$ y
+cada elemento de $B$ está en $C$, entonces cada elemento de $A$ está en $C$.
+
+\bloque{Solución paso a paso}
+Buscamos la afirmación \textbf{falsa}. Analizamos todas.
+\begin{enumerate}[label=\textbf{\textcolor{Red-joyful}{\alph*)}}]
+  \item \textbf{``No todos los enteros son racionales'': FALSA.} Decir ``no todos los enteros son
+  racionales'' significa que existiría \emph{algún} entero que no es racional. Pero eso no pasa:
+  \emph{todo} entero $n$ se puede escribir como fracción con denominador $1$,
+  \[
+    n = \frac{n}{1}, \qquad\text{por ejemplo}\quad 5 = \frac{5}{1},\quad -3 = \frac{-3}{1},\quad 0 = \frac{0}{1},
+  \]
+  y $1$ es un entero distinto de cero. Así que todo entero es racional ($\mathbb{Z} \subset \mathbb{Q}$),
+  y la afirmación es falsa.
+
+  \item \textbf{``Todo número racional es real'': VERDADERA.} Toda fracción $\dfrac{p}{q}$ es un punto
+  de la recta numérica: $\mathbb{Q} \subset \mathbb{R}$.
+
+  \item \textbf{``Los números naturales son números reales'': VERDADERA.} Sabemos que
+  $\mathbb{N} \subset \mathbb{Z}$, que $\mathbb{Z} \subset \mathbb{Q}$ y que $\mathbb{Q} \subset \mathbb{R}$.
+  Aplicando dos veces la propiedad de la cadena de contenencias se obtiene $\mathbb{N} \subset \mathbb{R}$.
+
+  \item \textbf{``Un número no puede ser al mismo tiempo irracional y racional'': VERDADERA.} Por
+  definición, irracional quiere decir ``real que \emph{no} es racional''. Un número no puede ser
+  racional y no racional a la vez, así que $\mathbb{Q} \cap \mathbb{I} = \varnothing$.
+\end{enumerate}
+
+\bloque{Verificación}
+Hay exactamente una afirmación falsa (la a) y tres verdaderas (b, c, d), como pide la pregunta. En la
+\cref{fig:p21} se ve: la región $\mathbb{Z}$ está completamente dentro de $\mathbb{Q}$, así que no
+hay ningún entero fuera de los racionales.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+\textbf{a.} ``No todos los enteros son racionales'' es la afirmación falsa: todo entero $n$ es racional
+porque $n = n/1$.
+\end{respuesta}

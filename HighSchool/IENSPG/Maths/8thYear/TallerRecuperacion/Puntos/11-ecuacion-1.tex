@@ -1,0 +1,60 @@
+% Punto 11 — Ecuación lineal I
+\punto{11}{Ecuación lineal (I)}
+
+\begin{enunciado}
+La solución de la ecuación $1/3x + 4 = 0$ es
+\end{enunciado}
+
+Leemos el enunciado como $\tfrac{1}{3}x + 4 = 0$, es decir, ``un tercio de $x$, más $4$''
+(ver la nota al final sobre la otra lectura posible).
+
+\bloque{Conceptos clave}
+\begin{propiedad}[de la igualdad]
+Una igualdad se conserva si a \emph{ambos lados} se les suma o resta el mismo número, o si
+ambos lados se multiplican o dividen por el mismo número (distinto de cero).
+\end{propiedad}
+Cuando en clase se dice ``el $4$ pasa a restar'' o ``el $3$ pasa a multiplicar'' (\emph{transponer}),
+en realidad no se mueve nada por arte de magia: se está haciendo \emph{la misma operación en los
+dos lados} de la ecuación. El objetivo es dejar la $x$ sola.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Quitamos el $4$ del lado izquierdo} restando $4$ en ambos lados:
+        \begin{align*}
+          \frac{1}{3}x + 4     &= 0 && \text{(ecuación dada)}\\
+          \frac{1}{3}x + 4 - 4 &= 0 - 4 && \text{(restamos $4$ en ambos lados)}\\
+          \frac{1}{3}x         &= -4 && \text{($4 - 4 = 0$)}
+        \end{align*}
+  \item \textbf{Quitamos el $\tfrac{1}{3}$} multiplicando ambos lados por $3$ (porque
+        $3\cdot\tfrac{1}{3} = 1$):
+        \begin{align*}
+          3\cdot\frac{1}{3}x &= 3\cdot(-4) && \text{(multiplicamos por $3$ en ambos lados)}\\
+          x                  &= -12 && \text{($3\cdot\tfrac13 = 1$ y $3\cdot(-4) = -12$)}
+        \end{align*}
+\end{enumerate}
+
+\bloque{Verificación}
+Sustituimos $x = -12$ en la ecuación original:
+\[
+  \frac{1}{3}(-12) + 4 = -4 + 4 = 0. \quad\checkmark
+\]
+El lado izquierdo da $0$, igual que el lado derecho.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$x = -12$
+\end{respuesta}
+
+\begin{nota}
+Escrito en una sola línea, ``$1/3x$'' podría leerse también como $1/(3x)$, es decir, con la $x$ en
+el denominador. La lectura usual en el colegio, y la que usamos arriba, es $\tfrac{1}{3}x$. Si la
+intención fuera $1/(3x) + 4 = 0$ (con $x \neq 0$, porque no se puede dividir entre cero):
+\begin{align*}
+  \frac{1}{3x} &= -4 && \text{(restamos $4$ en ambos lados)}\\
+  1            &= -4\cdot 3x = -12x && \text{(multiplicamos ambos lados por $3x \neq 0$)}\\
+  x            &= -\frac{1}{12} && \text{(dividimos ambos lados entre $-12$)}
+\end{align*}
+Comprobación: $3x = 3\cdot\bigl(-\tfrac{1}{12}\bigr) = -\tfrac{1}{4}$, así que
+$1/(3x) = 1/(-\tfrac{1}{4}) = -4$ y $-4 + 4 = 0$. $\checkmark$
+\end{nota}

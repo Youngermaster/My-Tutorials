@@ -1,0 +1,101 @@
+% Punto 5 — Combinaciones (Writer B)
+\punto{5}{Combinaciones: parejas de marcadores}
+
+\begin{enunciado}
+En una bolsa hay 5 marcadores de colores distintos. La profesora necesita escoger 2 marcadores
+para subrayar el título de la clase. ¿Cuántas parejas de marcadores diferentes se pueden formar?
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{itemize}
+  \item \textbf{¿Importa el orden?} No. Una pareja es solo un grupo de dos marcadores: escoger
+    ``rojo y azul'' es lo mismo que escoger ``azul y rojo''. Cuando el orden \emph{no} importa,
+    se cuentan \textbf{combinaciones}; cuando sí importa, se cuentan \textbf{permutaciones}
+    (ver Fórmulas).
+  \item \textbf{Fórmula de combinaciones.} El número de grupos de $r$ objetos que se pueden
+    escoger entre $n$ objetos distintos, sin importar el orden, es
+    \[
+      {}_{n}C_{r} = \frac{n!}{r!\,(n-r)!},
+      \qquad\text{donde } n! = n \cdot (n-1) \cdots 2 \cdot 1.
+    \]
+\end{itemize}
+El taller no dice los colores, así que llamamos a los marcadores $M_1, M_2, M_3, M_4, M_5$.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Identificamos los datos.} Hay $n = 5$ marcadores distintos y se escogen $r = 2$.
+    El orden no importa, así que usamos ${}_{5}C_{2}$.
+  \item \textbf{Reemplazamos en la fórmula.}
+    \begin{align*}
+      {}_{5}C_{2} &= \frac{5!}{2!\,(5-2)!} && \text{(fórmula con } n = 5,\ r = 2\text{)}\\
+                  &= \frac{5!}{2!\cdot 3!} && \text{(porque } 5 - 2 = 3\text{)}
+    \end{align*}
+  \item \textbf{Simplificamos los factoriales.} En lugar de calcular $5! = 120$ completo, notamos
+    que $5! = 5 \cdot 4 \cdot (3 \cdot 2 \cdot 1) = 5 \cdot 4 \cdot 3!$, y el $3!$ se cancela
+    con el del denominador (dividir un número entre sí mismo da $1$):
+    \begin{align*}
+      {}_{5}C_{2} &= \frac{5 \cdot 4 \cdot \cancel{3!}}{2! \cdot \cancel{3!}}
+                     && \text{(se escribe } 5! = 5 \cdot 4 \cdot 3!\text{)}\\
+                  &= \frac{5 \cdot 4}{2 \cdot 1} && \text{(} 2! = 2 \cdot 1\text{)}\\
+                  &= \frac{20}{2} = 10.
+    \end{align*}
+    (Comprobación con los números completos: $\dfrac{120}{2 \cdot 6} = \dfrac{120}{12} = 10$.)
+\end{enumerate}
+
+\bloque{Verificación}
+\textbf{1. Lista completa.} Escribimos las parejas de forma ordenada: primero todas las que
+llevan $M_1$, luego las que llevan $M_2$ con un marcador de número mayor, y así sucesivamente
+(así no se repite ninguna ni se nos olvida ninguna):
+\begin{center}
+\begin{tabular}{lll}
+  \toprule
+  \textbf{Empieza con} & \textbf{Parejas} & \textbf{Cantidad} \\
+  \midrule
+  $M_1$ & $\{M_1,M_2\},\ \{M_1,M_3\},\ \{M_1,M_4\},\ \{M_1,M_5\}$ & $4$ \\
+  $M_2$ & $\{M_2,M_3\},\ \{M_2,M_4\},\ \{M_2,M_5\}$ & $3$ \\
+  $M_3$ & $\{M_3,M_4\},\ \{M_3,M_5\}$ & $2$ \\
+  $M_4$ & $\{M_4,M_5\}$ & $1$ \\
+  \midrule
+  & \textbf{Total} & $\mathbf{10}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Es el mismo razonamiento de los saludos de mano: $M_1$ ``saluda'' a los otros $4$; $M_2$ ya saludó
+a $M_1$, así que le faltan $3$; $M_3$ le faltan $2$; y $M_4$ solo le falta $M_5$. En total
+\[
+  4 + 3 + 2 + 1 = 10 .
+\]
+
+\textbf{2. Comparación con el caso en que sí importa el orden.} Si el orden importara (por ejemplo,
+``el primer marcador para el título y el segundo para el subtítulo''), contaríamos parejas
+\emph{ordenadas}: el primer marcador se escoge de $5$ maneras y el segundo de las $4$ que quedan,
+\[
+  {}_{5}P_{2} = \frac{5!}{(5-2)!} = \frac{5 \cdot 4 \cdot \cancel{3!}}{\cancel{3!}} = 5 \cdot 4 = 20 .
+\]
+En la siguiente tabla, cada casilla fuera de la diagonal es una pareja ordenada (fila = primer
+marcador, columna = segundo). Hay $20$ casillas útiles, pero cada pareja aparece \emph{dos veces}:
+por ejemplo, $(M_1,M_2)$ arriba de la diagonal y $(M_2,M_1)$ abajo.
+\begin{center}
+\small
+\begin{tabular}{c|ccccc}
+         & $M_1$ & $M_2$ & $M_3$ & $M_4$ & $M_5$ \\ \hline
+  $M_1$  & ---   & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} \\
+  $M_2$  & 1     & ---   & \textbf{5} & \textbf{6} & \textbf{7} \\
+  $M_3$  & 2     & 5     & ---   & \textbf{8} & \textbf{9} \\
+  $M_4$  & 3     & 6     & 8     & ---   & \textbf{10} \\
+  $M_5$  & 4     & 7     & 9     & 10    & --- \\
+\end{tabular}
+\end{center}
+(El número de cada casilla indica cuál de las $10$ parejas es; la diagonal ``---'' no cuenta porque
+no se puede escoger el mismo marcador dos veces.) Como cada pareja se puede ordenar de $2! = 2$
+maneras, dividimos:
+\[
+  {}_{5}C_{2} = \frac{{}_{5}P_{2}}{2!} = \frac{20}{2} = 10 .
+\]
+Los tres caminos (fórmula, lista y saludos) dan el mismo resultado.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+Se pueden formar ${}_{5}C_{2} = \dfrac{5!}{2!\cdot 3!} = 10$ parejas de marcadores diferentes.
+\end{respuesta}

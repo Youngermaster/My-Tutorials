@@ -1,0 +1,100 @@
+% Punto 1 — Teorema de Tales
+\punto{1}{Rectas paralelas y teorema de Tales}
+
+\begin{enunciado}
+Si $L_1 \parallel L_2 \parallel L_3$, determinar el valor de $x$.
+\end{enunciado}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.8, line width=0.8pt, >={Stealth[length=2.4mm, width=2mm]}]
+    % Tres rectas paralelas (flechas en ambos extremos)
+    \draw[<->] (1.10,-1.45) -- (7.60,-1.45) node[right, yshift=-3pt] {$L_1$};
+    \draw[<->] (1.15,-2.55) -- (7.60,-2.55) node[right, yshift=-3pt] {$L_2$};
+    \draw[<->] (0.95,-4.05) -- (7.85,-4.05) node[right, yshift=-3pt] {$L_3$};
+    % Dos transversales
+    \draw[<->] (2.80,-0.35) -- (2.40,-4.65);
+    \draw[<->] (4.60,-0.60) -- (6.65,-4.90);
+    % Medidas
+    \node at (1.85,-2.00) {7\,cm};
+    \node at (1.55,-3.35) {21\,cm};
+    \node at (5.85,-2.00) {$x$};
+    \node at (7.05,-3.35) {30\,cm};
+  \end{tikzpicture}
+  \caption{Figura del enunciado (redibujada). La figura no está a escala.}
+  \label{fig:p1}
+\end{figure}
+
+\bloque{Conceptos clave}
+\begin{teorema}[de Tales]
+Si tres o más rectas paralelas cortan a dos rectas transversales, los segmentos que quedan
+determinados en una transversal son \emph{proporcionales} a los segmentos correspondientes
+de la otra.
+\end{teorema}
+Una \emph{proporción} es una igualdad entre dos razones (dos fracciones), por ejemplo
+$\frac{1}{3} = \frac{10}{30}$. Las transversales no necesitan ser paralelas entre sí: en la
+figura, una es casi vertical y la otra está inclinada, y el teorema se aplica igual.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Identificamos los segmentos.} Las rectas $L_1$, $L_2$ y $L_3$ son paralelas
+  (lo dice el enunciado) y cortan a las dos transversales:
+  \begin{itemize}
+    \item En la transversal de la izquierda: entre $L_1$ y $L_2$ hay $7$~cm, y entre $L_2$ y
+    $L_3$ hay $21$~cm.
+    \item En la transversal de la derecha: entre $L_1$ y $L_2$ hay $x$, y entre $L_2$ y $L_3$
+    hay $30$~cm.
+  \end{itemize}
+
+  \item \textbf{Planteamos la proporción de Tales.} El segmento de arriba dividido entre el
+  de abajo da lo mismo en las dos transversales:
+  \begin{equation}
+    \frac{7}{21} = \frac{x}{30}. \label{eq:p1-1}
+  \end{equation}
+
+  \item \textbf{Simplificamos la razón conocida.} Como $7$ y $21$ son ambos múltiplos de $7$,
+  dividimos numerador y denominador entre $7$:
+  \[
+    \frac{7}{21} = \frac{7 \div 7}{21 \div 7} = \frac{1}{3}.
+  \]
+  Es decir, en la transversal de la izquierda el segmento de arriba es la tercera parte del de
+  abajo. Por Tales, en la de la derecha debe pasar lo mismo: $x$ es la tercera parte de $30$.
+
+  \item \textbf{Despejamos $x$ (multiplicación en cruz).} Multiplicar ``en cruz'' es, en
+  realidad, multiplicar ambos lados de \eqref{eq:p1-1} por $21 \cdot 30$; así desaparecen los
+  denominadores:
+  \begin{align*}
+    \frac{7}{21} &= \frac{x}{30} && \text{(proporción de Tales)}\\
+    7 \cdot 30   &= 21 \cdot x    && \text{(se multiplican ambos lados por } 21\cdot 30\text{)}\\
+    210          &= 21x           && \text{(se efectúa } 7 \cdot 30 = 210\text{)}\\
+    \frac{210}{21} &= x           && \text{(se dividen ambos lados entre } 21\text{)}\\
+    10           &= x             && \text{(porque } 21 \cdot 10 = 210\text{)}
+  \end{align*}
+  Con la razón ya simplificada se llega a lo mismo:
+  $\frac{1}{3} = \frac{x}{30} \Rightarrow 1 \cdot 30 = 3x \Rightarrow x = \frac{30}{3} = 10$.
+\end{enumerate}
+
+\bloque{Verificación}
+Reemplazamos $x = 10$ en la razón de la transversal derecha:
+\[
+  \frac{x}{30} = \frac{10}{30} = \frac{10 \div 10}{30 \div 10} = \frac{1}{3}
+  \qquad\text{y}\qquad
+  \frac{7}{21} = \frac{1}{3}.
+\]
+Las dos razones valen $\frac{1}{3}$, así que la proporción se cumple. Una segunda comprobación,
+con los segmentos completos de $L_1$ a $L_3$: a la izquierda miden $7 + 21 = 28$~cm y a la
+derecha $10 + 30 = 40$~cm; y en efecto $\frac{7}{28} = \frac{1}{4} = \frac{10}{40}$.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$x = 10$~cm.
+\end{respuesta}
+
+\begin{nota}
+También es correcto plantear la proporción comparando las dos transversales,
+$\frac{7}{x} = \frac{21}{30}$: multiplicando en cruz, $7 \cdot 30 = 21x$, que es la misma
+ecuación de antes, y de nuevo $x = 10$~cm. Además, la figura \textbf{no está dibujada a escala}
+(en el dibujo el segmento de $7$~cm no se ve como la tercera parte del de $21$~cm); por eso el
+valor de $x$ se obtiene con el teorema y no midiendo sobre la figura.
+\end{nota}

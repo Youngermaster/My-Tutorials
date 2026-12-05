@@ -1,0 +1,63 @@
+% Punto 20 — Problema del circo (Writer B)
+\punto{20}{Problema del circo}
+
+\begin{enunciado}
+Para ir al circo, el ingreso se hace siempre de a dos personas; un niño acompañado de un adulto.
+Los niños pagan \$4.500 y los adultos \$10.000. Si en total se recogieron \$188.500, el número de
+niños que asistieron al circo es:
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{itemize}
+  \item \textbf{Plantear una ecuación:} llamamos con una letra a la cantidad que no conocemos,
+    escribimos con ella lo que dice el enunciado y despejamos.
+  \item \textbf{Dato escondido:} como siempre entra \emph{un} niño con \emph{un} adulto, por cada
+    niño hay exactamente un adulto. Entonces el número de niños es igual al número de adultos.
+\end{itemize}
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Elegimos la incógnita.} Sea $n$ el número de niños que asistieron. Por el dato
+    escondido, también asistieron $n$ adultos (y entraron $n$ parejas).
+  \item \textbf{Escribimos el dinero recogido.} Los $n$ niños pagan $4.500$ cada uno, o sea
+    $4.500\,n$ pesos; los $n$ adultos pagan $10.000$ cada uno, o sea $10.000\,n$ pesos. En total se
+    recogieron $188.500$ pesos:
+    \begin{align*}
+      4.500\,n + 10.000\,n &= 188.500 && \text{(dinero de niños + dinero de adultos)}\\
+      14.500\,n &= 188.500 && \text{(términos semejantes: } 4.500 + 10.000 = 14.500\text{)}
+    \end{align*}
+    Esto tiene un significado sencillo: cada pareja (niño + adulto) paga $14.500$ pesos.
+  \item \textbf{Despejamos $n$.} Dividimos ambos lados entre $14.500$ (dividir los dos lados por
+    el mismo número distinto de cero mantiene la igualdad):
+    \[
+      n = \frac{188.500}{14.500}.
+    \]
+  \item \textbf{Hacemos la división.} Buscamos cuántas veces cabe $14.500$ en $188.500$:
+    \begin{align*}
+      14.500 \cdot 10 &= 145.000 && \text{(10 parejas)}\\
+      188.500 - 145.000 &= 43.500 && \text{(lo que falta)}\\
+      14.500 \cdot 3 &= 43.500 && \text{(3 parejas más)}
+    \end{align*}
+    Entonces $14.500 \cdot 13 = 145.000 + 43.500 = 188.500$, y la división es exacta:
+    \[
+      n = \frac{188.500}{14.500} = 13 .
+    \]
+  \item \textbf{¿Tiene sentido?} $n$ cuenta niños, así que debe ser un número natural. Salió
+    $13$, que es natural (la división fue exacta, sin residuo), así que los datos del problema son
+    coherentes.
+\end{enumerate}
+
+\bloque{Verificación}
+Calculamos cuánto pagan $13$ niños y $13$ adultos:
+\begin{align*}
+  13 \cdot 4.500  &= 58.500  && \text{(lo que pagan los niños)}\\
+  13 \cdot 10.000 &= 130.000 && \text{(lo que pagan los adultos)}\\
+  58.500 + 130.000 &= 188.500 && \text{(total recogido)} \ \checkmark
+\end{align*}
+Al circo entraron $13$ parejas, es decir, $13 + 13 = 26$ personas en total.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+Asistieron $13$ niños (acompañados de $13$ adultos: $26$ personas en total).
+\end{respuesta}

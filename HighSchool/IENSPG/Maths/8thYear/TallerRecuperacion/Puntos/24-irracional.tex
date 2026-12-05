@@ -1,0 +1,127 @@
+% Punto 24 — ¿Cuál número es irracional?
+\punto{24}{¿Cuál número es irracional?}
+
+\begin{enunciado}
+¿Cuál de las siguientes opciones es un número irracional?
+\begin{enumerate}[label=\alph*.]
+  \item $7/2$
+  \item $0{,}75$
+  \item $0{,}333\ldots$
+  \item $\sqrt{5}$
+\end{enumerate}
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{itemize}
+  \item \textbf{Racional:} se puede escribir como $\dfrac{p}{q}$ con $p, q$ enteros y $q \neq 0$.
+  \textbf{Irracional:} número real que no se puede escribir así (ver punto~\ref{punto:23}).
+  \item Todo decimal \textbf{finito} (como $0{,}75$) y todo decimal \textbf{periódico} (como
+  $0{,}333\ldots$) es racional.
+  \item Decimos que $5$ \textbf{divide} a un entero $n$ (o que $n$ es múltiplo de $5$) si el
+  \emph{residuo al dividir $n$ entre $5$} es $0$, es decir, si $n = 5k$ para algún entero $k$.
+\end{itemize}
+
+\bloque{Solución paso a paso}
+Analizamos las cuatro opciones.
+
+\textbf{a) $\dfrac{7}{2}$ es racional:} es el cociente de los enteros $7$ y $2$, con $2 \neq 0$.
+
+\textbf{b) $0{,}75$ es racional:} ``setenta y cinco centésimos'' se escribe como fracción y se simplifica
+dividiendo numerador y denominador entre $25$:
+\[
+  0{,}75 = \frac{75}{100} = \frac{75 \div 25}{100 \div 25} = \frac{3}{4}.
+\]
+
+\textbf{c) $0{,}333\ldots$ es racional.} Llamemos $x = 0{,}333\ldots$ (los $3$ se repiten sin fin).
+\begin{align*}
+  x   &= 0{,}333\ldots \\
+  10x &= 3{,}333\ldots && \text{(multiplicar por $10$ corre la coma un lugar)}\\
+  10x - x &= 3{,}333\ldots - 0{,}333\ldots && \text{(restamos la primera igualdad de la segunda)}\\
+  9x  &= 3 && \text{(las colas de $3$ son idénticas y se cancelan)}\\
+  x   &= \frac{3}{9} = \frac{1}{3}. && \text{(dividimos ambos lados entre $9$ y simplificamos)}
+\end{align*}
+Así, $0{,}333\ldots = \dfrac{1}{3}$. Un truco parecido (multiplicando por $10$, $100$, $1000$, \dots\ según el periodo) funciona con
+cualquier decimal periódico; por eso los decimales periódicos siempre son racionales.
+
+\textbf{d) $\sqrt{5}$ es irracional.} Lo demostramos igual que $\sqrt{2}$ en el punto~\ref{punto:23},
+cambiando ``par'' por ``múltiplo de $5$''. Primero necesitamos un lema.
+
+\begin{lema}
+Si $p$ es un entero y $p^2$ es múltiplo de $5$, entonces $p$ es múltiplo de $5$.
+\end{lema}
+\begin{proof}
+Supongamos que $p$ \emph{no} es múltiplo de $5$. Entonces, al dividir $p$ entre $5$ el residuo $r$ es
+$1$, $2$, $3$ o $4$, es decir, $p = 5m + r$ para algún entero $m$. Elevando al cuadrado:
+\begin{align*}
+  p^2 = (5m + r)^2 &= 25m^2 + 10mr + r^2 && \text{(cuadrado de un binomio)}\\
+                   &= 5\,(5m^2 + 2mr) + r^2. && \text{(factor común $5$ en los dos primeros términos)}
+\end{align*}
+La parte $5\,(5m^2 + 2mr)$ es múltiplo de $5$, así que el residuo de $p^2$ al dividir entre $5$ es el
+mismo que el de $r^2$. Revisamos los cuatro casos:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c c c c}
+  \toprule
+  Residuo de $p$ & $r^2$ & $r^2$ dividido entre $5$ & Residuo de $p^2$ \\
+  \midrule
+  $1$ & $1$  & $1  = 5\cdot 0 + 1$ & $1$ \\
+  $2$ & $4$  & $4  = 5\cdot 0 + 4$ & $4$ \\
+  $3$ & $9$  & $9  = 5\cdot 1 + 4$ & $4$ \\
+  $4$ & $16$ & $16 = 5\cdot 3 + 1$ & $1$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+En ningún caso el residuo es $0$: si $p$ no es múltiplo de $5$, entonces $p^2$ tampoco lo es. Dicho al
+revés (que significa lo mismo): si $p^2$ es múltiplo de $5$, entonces $p$ es múltiplo de $5$.
+\end{proof}
+
+\begin{teorema}
+$\sqrt{5}$ es irracional.
+\end{teorema}
+\begin{proof}
+Lo hacemos en cinco pasos.
+\begin{enumerate}
+  \item \textbf{Suponemos lo contrario:} que $\sqrt{5}$ es racional. Como $\sqrt{5} > 0$, podemos escribir
+  $\sqrt{5} = \dfrac{p}{q}$ con $p, q$ enteros positivos y la
+  fracción \textbf{irreducible} ($p$ y $q$ sin factores comunes).
+
+  \item \textbf{Elevamos al cuadrado} y multiplicamos ambos lados por $q^2$:
+  \[
+    5 = \frac{p^2}{q^2} \;\Longrightarrow\; p^2 = 5q^2 .
+  \]
+
+  \item \textbf{$p$ es múltiplo de $5$.} La igualdad $p^2 = 5q^2$ dice que $p^2$ es múltiplo de $5$; por
+  el lema, $p$ también lo es: $p = 5k$ para algún entero $k$.
+
+  \item \textbf{$q$ también es múltiplo de $5$.} Reemplazamos $p = 5k$:
+  \begin{align*}
+    (5k)^2 &= 5q^2\\
+    25k^2  &= 5q^2\\
+    5k^2   &= q^2. && \text{(dividiendo ambos lados entre $5$)}
+  \end{align*}
+  Así $q^2$ es múltiplo de $5$ y, por el lema, $q$ es múltiplo de $5$.
+
+  \item \textbf{Contradicción.} $p$ y $q$ tendrían el factor común $5$, pero escogimos la fracción
+  irreducible. La suposición es falsa: $\sqrt{5}$ no es racional.\qedhere
+\end{enumerate}
+\end{proof}
+
+\bloque{Verificación}
+\begin{itemize}
+  \item Las fracciones encontradas se comprueban dividiendo:
+  \[
+    7 \div 2 = 3{,}5, \qquad 3 \div 4 = 0{,}75, \qquad 1 \div 3 = 0{,}333\ldots
+  \]
+  (en la división $1 \div 3$ siempre sobra $1$, así que el $3$ se repite sin fin).
+  \item Para $\sqrt{5}$: como $2^2 = 4 < 5 < 9 = 3^2$, se tiene $2 < \sqrt{5} < 3$, así que $\sqrt{5}$
+  no es entero; y su expansión decimal $\sqrt{5} = 2{,}2360679\ldots$ no muestra ningún periodo. Esto
+  solo es una señal coherente con el resultado; la prueba de verdad es la demostración anterior.
+  \item Hay exactamente una opción irracional, como pide la pregunta.
+\end{itemize}
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+\textbf{d.} $\sqrt{5}$ es irracional. Las demás son racionales:
+$\dfrac{7}{2}$, \ $0{,}75 = \dfrac{3}{4}$ \ y \ $0{,}333\ldots = \dfrac{1}{3}$.
+\end{respuesta}

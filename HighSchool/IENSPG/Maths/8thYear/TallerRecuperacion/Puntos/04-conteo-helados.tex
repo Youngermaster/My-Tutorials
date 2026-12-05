@@ -1,0 +1,62 @@
+% Punto 4 — Principio de multiplicación (Writer B)
+\punto{4}{Principio de multiplicación: helados}
+
+\begin{enunciado}
+Para armar un helado se elige 1 sabor y 1 topping. Hay 4 sabores (fresa, vainilla, chocolate,
+mango) y 3 toppings (arequipe, chips de chocolate, nuez). ¿Cuántas combinaciones sabor + topping hay?
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{propiedad}[Principio de multiplicación]
+Si una tarea se hace en dos etapas, la primera etapa se puede hacer de $m$ maneras y,
+\emph{para cada una de ellas}, la segunda etapa se puede hacer de $n$ maneras, entonces la tarea
+completa se puede hacer de $m \cdot n$ maneras.
+\end{propiedad}
+Aquí la etapa 1 es escoger el sabor y la etapa 2 es escoger el topping. Las dos elecciones
+son independientes: cualquier sabor se puede combinar con cualquier topping.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Contamos las opciones de cada etapa.} Hay $4$ sabores (fresa, vainilla,
+    chocolate, mango) y $3$ toppings (arequipe, chips de chocolate, nuez).
+  \item \textbf{¿Por qué se multiplica?} Si escogemos fresa, todavía podemos ponerle cualquiera
+    de los $3$ toppings: eso da $3$ helados distintos. Lo mismo pasa con vainilla, con chocolate
+    y con mango. Entonces tenemos $4$ grupos de $3$ helados cada uno, es decir, sumamos $3$
+    cuatro veces, y sumar $3$ cuatro veces es lo mismo que multiplicar:
+    \begin{align*}
+      \text{combinaciones} &= 3 + 3 + 3 + 3 && \text{(3 toppings por cada uno de los 4 sabores)}\\
+                           &= 4 \cdot 3     && \text{(una suma repetida es una multiplicación)}\\
+                           &= 12.
+    \end{align*}
+\end{enumerate}
+
+\bloque{Verificación}
+Escribimos \emph{todas} las combinaciones en una tabla: cada fila es un sabor y cada columna es un
+topping, así que cada casilla es exactamente un helado distinto y ningún helado se repite
+(tabla~\ref{tab:p4}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l lll}
+    \toprule
+    \textbf{Sabor} $\backslash$ \textbf{Topping} & \textbf{Arequipe} & \textbf{Chips de chocolate} & \textbf{Nuez} \\
+    \midrule
+    \textbf{Fresa}     & 1. fresa + arequipe     & 2. fresa + chips     & 3. fresa + nuez \\
+    \textbf{Vainilla}  & 4. vainilla + arequipe  & 5. vainilla + chips  & 6. vainilla + nuez \\
+    \textbf{Chocolate} & 7. chocolate + arequipe & 8. chocolate + chips & 9. chocolate + nuez \\
+    \textbf{Mango}     & 10. mango + arequipe    & 11. mango + chips    & 12. mango + nuez \\
+    \bottomrule
+  \end{tabular}
+  \caption{Las 12 combinaciones sabor + topping (``chips'' = chips de chocolate).}
+  \label{tab:p4}
+\end{table}
+
+La tabla tiene $4$ filas y $3$ columnas, es decir $4 \cdot 3 = 12$ casillas, y al numerarlas una
+por una llegamos también a $12$. El conteo por enumeración coincide con el principio de multiplicación.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+Hay $4 \cdot 3 = 12$ combinaciones sabor + topping.
+\end{respuesta}

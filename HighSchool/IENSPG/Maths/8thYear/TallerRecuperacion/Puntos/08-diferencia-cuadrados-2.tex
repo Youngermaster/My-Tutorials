@@ -1,0 +1,46 @@
+% Punto 8 — Diferencia de cuadrados II
+\punto{8}{Diferencia de cuadrados (II)}
+
+\begin{enunciado}
+Al factorizar la diferencia de cuadrados $16x^2 - 49y^2$ se obtiene:
+\end{enunciado}
+
+\bloque{Conceptos clave}
+Se usa la misma propiedad del punto~\ref{punto:7}:
+\[
+  p^2 - q^2 = (p - q)(p + q).
+\]
+Hay que escribir cada término como el cuadrado de algo: raíz del número y la letra con la
+mitad de su exponente.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Raíz del primer término:} $\sqrt{16} = 4$ (porque $4\cdot 4 = 16$) y
+        $x^2 = x\cdot x$. Entonces $16x^2 = 4x\cdot 4x = (4x)^2$ y $p = 4x$.
+  \item \textbf{Raíz del segundo término:} $\sqrt{49} = 7$ (porque $7\cdot 7 = 49$) y
+        $y^2 = y\cdot y$. Entonces $49y^2 = 7y\cdot 7y = (7y)^2$ y $q = 7y$.
+  \item \textbf{Aplicamos la fórmula:}
+        \begin{align*}
+          16x^2 - 49y^2 &= (4x)^2 - (7y)^2 && \text{(cada término como cuadrado)}\\
+                        &= (4x - 7y)(4x + 7y) && \text{(diferencia de cuadrados)}
+        \end{align*}
+  \item \textbf{¿Se puede seguir?} No. En $4x - 7y$ y $4x + 7y$ no hay factor común
+        ($\operatorname{MCD}(4, 7) = 1$ y las letras son distintas), y cada factor es un
+        binomio de grado uno, que ya no se descompone más. A diferencia del punto~\ref{punto:7},
+        aquí $16$ y $49$ no comparten ningún divisor mayor que $1$.
+\end{enumerate}
+
+\bloque{Verificación}
+Multiplicamos con la propiedad distributiva:
+\begin{align*}
+  (4x - 7y)(4x + 7y) &= 4x\cdot 4x + 4x\cdot 7y - 7y\cdot 4x - 7y\cdot 7y && \text{(cada término por cada término)}\\
+                     &= 16x^2 + 28xy - 28xy - 49y^2 && \\
+                     &= 16x^2 - 49y^2 && \text{($28xy - 28xy = 0$)}
+\end{align*}
+Coincide con la expresión original.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$16x^2 - 49y^2 = (4x - 7y)(4x + 7y)$
+\end{respuesta}

@@ -1,0 +1,112 @@
+% Punto 23 — ¿Cuál número es racional?
+\punto{23}{¿Cuál número es racional?}
+
+\begin{enunciado}
+¿Cuál de los siguientes números es un número racional?
+\begin{enumerate}[label=\alph*.]
+  \item $\sqrt{2}$
+  \item $\pi$
+  \item $3/4$
+  \item $e$
+\end{enumerate}
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{definicion}
+Un número es \textbf{racional} si se puede escribir como $\dfrac{p}{q}$, con $p$ y $q$ números enteros
+y $q \neq 0$. Un número real que no se puede escribir así es \textbf{irracional}.
+\end{definicion}
+
+\begin{definicion}
+Una fracción $\dfrac{p}{q}$ es \textbf{irreducible} (está ``simplificada al máximo'') si $p$ y $q$ no
+tienen ningún factor común mayor que $1$. Toda fracción se puede simplificar hasta volverla
+irreducible: basta dividir numerador y denominador por sus factores comunes hasta que no quede ninguno.
+\end{definicion}
+
+Recordemos también: un número es \textbf{par} si es de la forma $2k$ (con $k$ entero) e
+\textbf{impar} si es de la forma $2k + 1$.
+
+\bloque{Solución paso a paso}
+Analizamos las cuatro opciones.
+
+\textbf{c) $\dfrac{3}{4}$ es racional.} Ya está escrito como cociente de dos enteros, $p = 3$ y
+$q = 4$, con $q = 4 \neq 0$. Cumple la definición directamente.
+
+\textbf{a) $\sqrt{2}$ es irracional.} Lo demostramos \emph{por contradicción} (o ``por reducción al
+absurdo''): suponemos lo contrario y llegamos a algo imposible.
+
+\begin{lema}
+Si $p$ es un entero y $p^2$ es par, entonces $p$ es par.
+\end{lema}
+\begin{proof}
+Veamos qué pasa si $p$ fuera impar, es decir, $p = 2m + 1$ para algún entero $m$:
+\begin{align*}
+  p^2 = (2m + 1)^2 &= 4m^2 + 4m + 1 && \text{(cuadrado de un binomio)}\\
+                   &= 2\,(2m^2 + 2m) + 1. && \text{(factor común $2$ en los dos primeros términos)}
+\end{align*}
+Eso es ``dos por un entero, más uno'': un número impar. Entonces, si $p$ es impar, $p^2$ también es
+impar. Por lo tanto, si $p^2$ es par, $p$ no puede ser impar: $p$ es par.
+\end{proof}
+
+\begin{teorema}
+$\sqrt{2}$ es irracional.
+\end{teorema}
+\begin{proof}
+Lo hacemos en cinco pasos.
+\begin{enumerate}
+  \item \textbf{Suponemos lo contrario:} que $\sqrt{2}$ es racional. Como $\sqrt{2} > 0$, podemos
+  escribir $\sqrt{2} = \dfrac{p}{q}$ con $p, q$ enteros positivos y la fracción \textbf{irreducible}
+  ($p$ y $q$ sin factores comunes).
+
+  \item \textbf{Elevamos al cuadrado} los dos lados y quitamos el denominador:
+  \begin{align*}
+    \sqrt{2} = \frac{p}{q}
+    \;\Longrightarrow\; 2 = \frac{p^2}{q^2}
+    \;\Longrightarrow\; p^2 = 2q^2. && \text{(multiplicando ambos lados por $q^2$)}
+  \end{align*}
+
+  \item \textbf{$p$ es par.} La igualdad $p^2 = 2q^2$ dice que $p^2$ es el doble de un entero, o sea,
+  $p^2$ es par. Por el lema, $p$ es par: $p = 2k$ para algún entero $k$.
+
+  \item \textbf{$q$ también es par.} Reemplazamos $p = 2k$ en $p^2 = 2q^2$:
+  \begin{align*}
+    (2k)^2 &= 2q^2\\
+    4k^2   &= 2q^2\\
+    2k^2   &= q^2. && \text{(dividiendo ambos lados entre $2$)}
+  \end{align*}
+  Entonces $q^2$ es par y, otra vez por el lema, $q$ es par.
+
+  \item \textbf{Contradicción.} Si $p$ y $q$ son pares, los dos tienen el factor común $2$, y la
+  fracción $\dfrac{p}{q}$ \emph{no} sería irreducible. Pero la escogimos irreducible. Como la
+  suposición del paso 1 nos llevó a algo imposible, la suposición es falsa: $\sqrt{2}$ no es racional.\qedhere
+\end{enumerate}
+\end{proof}
+
+\textbf{b) $\pi$ es irracional} y \textbf{d) $e$ es irracional.} Estos dos hechos son
+\emph{teoremas conocidos} de la historia de las matemáticas:
+\begin{itemize}
+  \item Johann Heinrich Lambert demostró hacia 1761 que $\pi$ es irracional.
+  \item Leonhard Euler demostró hacia 1737 que $e$ (la base de los logaritmos naturales,
+  $e \approx 2{,}71828$) es irracional.
+\end{itemize}
+Sus demostraciones usan herramientas que se estudian en la universidad, así que en este taller \textbf{no} las
+escribimos: las citamos como resultados ya probados. (Ambos hechos sí quedaron verificados por
+computador en Lean~4; ver \cref{apendice:lean}.)
+
+\textbf{Cuidado con las aproximaciones de $\pi$.} Los números $3{,}14$ y $\dfrac{22}{7}$ son
+racionales ($3{,}14 = \dfrac{314}{100}$), pero \emph{no} son $\pi$: solo se le parecen.
+\[
+  \pi = 3{,}14159\ldots, \qquad \frac{22}{7} = 3{,}142857\ldots, \qquad 3{,}14 = 3{,}14000\ldots
+\]
+Por eso escribimos $\pi \approx 3{,}14$ (aproximadamente igual), nunca $\pi = 3{,}14$.
+
+\bloque{Verificación}
+Comprobamos la forma decimal de $\dfrac{3}{4}$: al dividir, $3 \div 4 = 0{,}75$ exactamente, y de vuelta
+$0{,}75 \cdot 4 = 3$. Las otras tres opciones son irracionales
+(una demostrada aquí y dos citadas como teoremas, verificadas en Lean), así que hay una única respuesta.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+\textbf{c.} $\dfrac{3}{4}$ es racional (cociente de los enteros $3$ y $4$, con $4 \neq 0$).
+\end{respuesta}

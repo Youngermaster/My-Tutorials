@@ -1,0 +1,86 @@
+% Punto 17 — Suma de polinomios I
+\punto{17}{Suma de polinomios (I)}
+
+\begin{enunciado}
+Al realizar la operación
+\[
+(a + 3b) + (2a + 3b) + (4b + 2ab)
+\]
+se obtiene
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{definicion}
+Dos términos son \textbf{semejantes} cuando tienen \emph{exactamente las mismas letras} y cada letra
+tiene \emph{el mismo exponente}. Solo pueden cambiar los números que los multiplican (los coeficientes).
+\end{definicion}
+
+Por ejemplo, $a$ y $2a$ son semejantes (la misma letra $a$, con exponente $1$); $3b$ y $4b$ también lo son.
+En cambio, $2ab$ \textbf{no} es semejante ni a $a$ ni a $b$: en $2ab$ aparecen las dos letras
+multiplicadas entre sí, mientras que en $a$ aparece solo la $a$ y en $b$ solo la $b$.
+
+\begin{propiedad}[distributiva]
+Para sumar términos semejantes se suman sus coeficientes y se deja la parte literal igual:
+$m\,a + n\,a = (m+n)\,a$. Recuerda que una letra sola tiene coeficiente $1$: $a = 1\cdot a$.
+\end{propiedad}
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Quitar los paréntesis.} Delante de cada paréntesis hay un signo \emph{más} (o ningún signo,
+  que es lo mismo). Un signo $+$ delante de un paréntesis \emph{no cambia} los signos de lo que hay
+  adentro, así que los paréntesis se pueden quitar tal cual:
+  \[
+    (a + 3b) + (2a + 3b) + (4b + 2ab) = a + 3b + 2a + 3b + 4b + 2ab.
+  \]
+
+  \item \textbf{Agrupar términos semejantes.} En una suma podemos cambiar el orden y la forma de agrupar
+  los sumandos (propiedades conmutativa y asociativa) sin cambiar el resultado. Juntamos las $a$,
+  luego las $b$ y dejamos aparte el término $2ab$:
+  \[
+    a + 3b + 2a + 3b + 4b + 2ab = (a + 2a) + (3b + 3b + 4b) + 2ab.
+  \]
+
+  \item \textbf{Sumar los coeficientes} de cada grupo (propiedad distributiva):
+  \begin{align*}
+    a + 2a      &= 1a + 2a = (1+2)\,a = 3a,          && \text{(la $a$ sola tiene coeficiente $1$)}\\
+    3b + 3b + 4b &= (3 + 3 + 4)\,b = 10b.            &&
+  \end{align*}
+
+  \item \textbf{El término $2ab$ queda igual}, porque no tiene ningún término semejante con quien
+  sumarse. Sería un error escribir, por ejemplo, $3a + 2ab = 5ab$: son ``objetos'' distintos, como
+  sumar manzanas con naranjas.
+
+  \item \textbf{Resultado:}
+  \[
+    (a + 3b) + (2a + 3b) + (4b + 2ab) = 3a + 10b + 2ab.
+  \]
+\end{enumerate}
+
+\bloque{Verificación}
+Probamos con valores concretos, por ejemplo $a = 2$ y $b = -1$, en los dos lados.
+
+\emph{Lado izquierdo} (la expresión original):
+\begin{align*}
+  (a + 3b) + (2a + 3b) + (4b + 2ab)
+  &= \bigl(2 + 3(-1)\bigr) + \bigl(2\cdot 2 + 3(-1)\bigr) + \bigl(4(-1) + 2\cdot 2\cdot(-1)\bigr)\\
+  &= (2 - 3) + (4 - 3) + (-4 - 4)\\
+  &= -1 + 1 - 8 = -8.
+\end{align*}
+
+\emph{Lado derecho} (nuestro resultado):
+\[
+  3a + 10b + 2ab = 3\cdot 2 + 10(-1) + 2\cdot 2\cdot(-1) = 6 - 10 - 4 = -8.
+\]
+
+Los dos lados dan $-8$. ¡Coinciden!
+
+Ojo: probar con unos números es solo una \emph{comprobación}, que sirve para detectar errores de cuentas;
+\emph{no} es una demostración, porque solo revisa un caso. Lo que garantiza que la igualdad vale para
+\emph{todos} los valores de $a$ y $b$ es el procedimiento algebraico de la solución, donde cada paso
+se apoya en una propiedad de los números.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$(a + 3b) + (2a + 3b) + (4b + 2ab) = 3a + 10b + 2ab$
+\end{respuesta}

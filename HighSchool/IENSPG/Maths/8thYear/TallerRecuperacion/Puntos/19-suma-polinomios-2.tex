@@ -1,0 +1,91 @@
+% Punto 19 — Suma de polinomios II
+\punto{19}{Suma de polinomios (II)}
+
+\begin{enunciado}
+Al realizar la operación
+\[
+(3x^3 + 4x - 5) + (3x^3 - 2x^2 + 5x)
+\]
+el resultado es
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{itemize}
+  \item Para sumar polinomios se suman los \textbf{términos semejantes}: los que tienen la misma letra
+  con el mismo exponente (aquí, el mismo \emph{grado}: $x^3$ con $x^3$, $x^2$ con $x^2$, $x$ con $x$
+  y números con números).
+  \item Términos semejantes se suman con la \textbf{propiedad distributiva}: $m\,x^3 + n\,x^3 = (m+n)\,x^3$.
+  \item Se acostumbra escribir el resultado \textbf{ordenado} de mayor a menor grado.
+\end{itemize}
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Quitar los paréntesis.} Hay un signo $+$ delante del segundo paréntesis, así que los
+  signos de adentro no cambian:
+  \[
+    (3x^3 + 4x - 5) + (3x^3 - 2x^2 + 5x) = 3x^3 + 4x - 5 + 3x^3 - 2x^2 + 5x .
+  \]
+
+  \item \textbf{Agrupar por grado} (propiedades conmutativa y asociativa de la suma), cada término con
+  su signo:
+  \begin{align*}
+    &3x^3 + 4x - 5 + 3x^3 - 2x^2 + 5x\\
+    &\qquad = (3x^3 + 3x^3) + (-2x^2) + (4x + 5x) + (-5).
+  \end{align*}
+
+  \item \textbf{Sumar los coeficientes} de cada grupo:
+  \begin{align*}
+    3x^3 + 3x^3 &= (3 + 3)\,x^3 = 6x^3, && \text{(propiedad distributiva)}\\
+    -2x^2       &= -2x^2,               && \text{(no tiene semejante: queda igual)}\\
+    4x + 5x     &= (4 + 5)\,x = 9x,     && \text{(propiedad distributiva)}\\
+    -5          &= -5.                  && \text{(no tiene semejante: queda igual)}
+  \end{align*}
+
+  \item \textbf{Escribir el resultado ordenado} de mayor a menor grado:
+  \[
+    (3x^3 + 4x - 5) + (3x^3 - 2x^2 + 5x) = 6x^3 - 2x^2 + 9x - 5 .
+  \]
+\end{enumerate}
+
+\textbf{Otra forma: suma en columnas.} Se escribe cada polinomio ordenado y completo, poniendo un
+coeficiente $0$ donde falta un grado (el primero no tiene $x^2$ y el segundo no tiene término
+independiente). Así cada columna contiene solo términos semejantes, y se suma columna por columna,
+igual que en la suma de números de varias cifras:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l r r r r}
+  \toprule
+                       & $x^3$   & $x^2$    & $x$   & número \\
+  \midrule
+  Primer polinomio     & $3x^3$  & $+0x^2$  & $+4x$ & $-5$ \\
+  Segundo polinomio    & $3x^3$  & $-2x^2$  & $+5x$ & $+0$ \\
+  \midrule
+  \textbf{Suma}        & $\boldsymbol{6x^3}$ & $\boldsymbol{-2x^2}$ & $\boldsymbol{+9x}$ & $\boldsymbol{-5}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Leyendo la última fila: $6x^3 - 2x^2 + 9x - 5$, el mismo resultado.
+
+\bloque{Verificación}
+Comprobamos con dos valores de $x$ (solo es una comprobación; la justificación general es el
+procedimiento algebraico).
+
+\emph{Con $x = 1$:}
+\begin{align*}
+  \text{Expresión original:}\quad & (3 + 4 - 5) + (3 - 2 + 5) = 2 + 6 = 8,\\
+  \text{Resultado:}\quad & 6 - 2 + 9 - 5 = 8.
+\end{align*}
+
+\emph{Con $x = -1$} (recuerda: $(-1)^3 = -1$ y $(-1)^2 = 1$):
+\begin{align*}
+  \text{Expresión original:}\quad & \bigl(3(-1) + 4(-1) - 5\bigr) + \bigl(3(-1) - 2(1) + 5(-1)\bigr)\\
+  &= (-3 - 4 - 5) + (-3 - 2 - 5) = -12 + (-10) = -22,\\
+  \text{Resultado:}\quad & 6(-1) - 2(1) + 9(-1) - 5 = -6 - 2 - 9 - 5 = -22.
+\end{align*}
+En ambos casos los dos lados coinciden.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$(3x^3 + 4x - 5) + (3x^3 - 2x^2 + 5x) = 6x^3 - 2x^2 + 9x - 5$
+\end{respuesta}

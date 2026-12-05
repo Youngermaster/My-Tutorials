@@ -1,0 +1,149 @@
+% Punto 3 — Distancia entre dos puntos
+\punto{3}{Distancia entre dos puntos}
+
+\definecolor{p3punto}{RGB}{226,83,62}
+\definecolor{p3linea}{RGB}{110,196,236}
+
+\begin{enunciado}
+Observa los puntos en el plano cartesiano, y luego halla la distancia entre el punto $A$ y $B$.
+\end{enunciado}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.62]
+    % Cuadrícula
+    \draw[gray!25, line width=0.4pt] (-2.6,-2.3) grid (8.6,6.6);
+    % Ejes
+    \draw[line width=0.8pt] (-2.6,0) -- (8.6,0);
+    \draw[line width=0.8pt] (0,-2.3) -- (0,6.6);
+    % Marcas y números
+    \foreach \x in {-2,-1,1,2,...,8} {
+      \draw[line width=0.6pt] (\x,0.1) -- (\x,-0.1);
+      \node[below, font=\sffamily\bfseries\scriptsize] at (\x,-0.12) {\x};
+    }
+    \foreach \y in {-2,-1,1,2,...,6} {
+      \draw[line width=0.6pt] (-0.1,\y) -- (0.1,\y);
+      \node[left, font=\sffamily\bfseries\scriptsize] at (-0.12,\y) {\y};
+    }
+    % Segmentos punteados
+    \draw[p3linea, line width=1.3pt, dash pattern=on 4pt off 3pt] (2,1) -- (4,4) -- (6,2) -- cycle;
+    % Puntos
+    \fill[p3punto] (2,1) circle (6.5pt);
+    \fill[p3punto] (4,4) circle (6.5pt);
+    \fill[p3punto] (6,2) circle (6.5pt);
+    \node[p3punto] at (1.65,0.35) {$A$};
+    \node[p3punto] at (4.0,4.75) {$B$};
+    \node[p3punto] at (6.55,1.45) {$C$};
+  \end{tikzpicture}
+  \caption{Figura del enunciado (redibujada).}
+  \label{fig:p3}
+\end{figure}
+
+\bloque{Conceptos clave}
+\begin{itemize}
+  \item Un punto del plano se escribe $(x, y)$: primero cuántas unidades se mueve a la derecha
+  (eje horizontal) y luego cuántas hacia arriba (eje vertical).
+  \item La distancia entre $A = (x_1, y_1)$ y $B = (x_2, y_2)$ es (ver Fórmulas)
+  \[
+    d(A,B) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.
+  \]
+  Esta fórmula \emph{es} el teorema de Pitágoras: $x_2 - x_1$ es lo que se avanza en
+  horizontal, $y_2 - y_1$ lo que se sube en vertical, y el segmento $AB$ es la hipotenusa del
+  triángulo rectángulo que forman (\cref{fig:p3-triangulo}).
+\end{itemize}
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Leemos las coordenadas en la cuadrícula.}
+  \begin{itemize}
+    \item $A$ está $2$ unidades a la derecha y $1$ hacia arriba: $A = (2, 1)$.
+    \item $B$ está $4$ unidades a la derecha y $4$ hacia arriba: $B = (4, 4)$.
+    \item $C = (6, 2)$, pero \textbf{no se necesita}: la pregunta es solo por la distancia de
+    $A$ a $B$.
+  \end{itemize}
+
+  \item \textbf{Dibujamos el triángulo rectángulo.} Desde $A$ caminamos en horizontal hasta
+  quedar justo debajo de $B$, en el punto $P = (4, 1)$, y luego subimos hasta $B$. El ángulo en
+  $P$ es recto porque una línea es horizontal y la otra vertical (\cref{fig:p3-triangulo}).
+  \begin{itemize}
+    \item Cateto horizontal: $AP = 4 - 2 = 2$ unidades.
+    \item Cateto vertical: $PB = 4 - 1 = 3$ unidades.
+  \end{itemize}
+
+  \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.85]
+      \draw[gray!25, line width=0.4pt] (0,0) grid (7.5,5.5);
+      \draw[line width=0.8pt] (-0.5,0) -- (7.5,0);
+      \draw[line width=0.8pt] (0,-0.5) -- (0,5.5);
+      \foreach \x in {1,...,7} \node[below, font=\scriptsize] at (\x,0) {$\x$};
+      \foreach \y in {1,...,5} \node[left, font=\scriptsize] at (0,\y) {$\y$};
+      % C, atenuado (no se usa)
+      \fill[gray!50] (6,2) circle (3.5pt);
+      \node[gray] at (6.45,1.6) {$C$};
+      % Triángulo rectángulo A-P-B
+      \fill[Red-joyful!12] (2,1) -- (4,1) -- (4,4) -- cycle;
+      \draw[line width=1pt] (2,1) -- (4,1) -- (4,4);
+      \draw[p3linea!80!black, line width=1.4pt] (2,1) -- (4,4);
+      \draw[line width=0.6pt] (3.72,1) -- (3.72,1.28) -- (4,1.28);
+      % Medidas de los catetos
+      \node[below] at (3,1) {$2$};
+      \node[right] at (4,2.5) {$3$};
+      \node[above left, p3linea!60!black] at (2.95,2.5) {$d = \sqrt{13}$};
+      % Puntos
+      \fill[p3punto] (2,1) circle (3.5pt);
+      \fill[p3punto] (4,4) circle (3.5pt);
+      \fill (4,1) circle (2.2pt);
+      \node[p3punto, below left] at (2,1) {$A(2,1)$};
+      \node[p3punto, above] at (4,4.1) {$B(4,4)$};
+      \node[below right] at (4,1) {$P(4,1)$};
+    \end{tikzpicture}
+    \caption{El segmento $AB$ es la hipotenusa del triángulo rectángulo $APB$, de catetos
+    $2$ y $3$.}
+    \label{fig:p3-triangulo}
+  \end{figure}
+
+  \item \textbf{Aplicamos la fórmula de la distancia} con $(x_1, y_1) = (2, 1)$ y
+  $(x_2, y_2) = (4, 4)$:
+  \begin{align*}
+    d(A,B) &= \sqrt{(4 - 2)^2 + (4 - 1)^2} && \text{(se reemplazan las coordenadas)}\\
+           &= \sqrt{2^2 + 3^2}             && \text{(se resuelven los paréntesis)}\\
+           &= \sqrt{4 + 9}                 && \text{(} 2^2 = 4 \text{ y } 3^2 = 9\text{)}\\
+           &= \sqrt{13}                    && \text{(se suma)}
+  \end{align*}
+  Es exactamente Pitágoras con catetos $2$ y $3$: $d^2 = 2^2 + 3^2 = 13$.
+
+  \item \textbf{Aproximamos.} $13$ no es un cuadrado perfecto ($3^2 = 9$ y $4^2 = 16$), así que
+  $\sqrt{13}$ no es entero: está entre $3$ y $4$. Para redondear a las centésimas comparamos
+  cuadrados:
+  \[
+    3{,}605^2 = 12{,}996025 \;<\; 13 \;<\; 13{,}0321 = 3{,}61^2 .
+  \]
+  Como los cuadrados están en ese orden y los tres números son positivos (entre números
+  positivos, el que tiene el cuadrado mayor es el mayor), también
+  \[
+    3{,}605 \;<\; \sqrt{13} \;<\; 3{,}61 .
+  \]
+  Todo número entre $3{,}605$ y $3{,}61$ se redondea a las centésimas como $3{,}61$. Por lo
+  tanto $\sqrt{13} \approx 3{,}61$.
+\end{enumerate}
+
+\bloque{Verificación}
+\begin{itemize}
+  \item \textbf{Restando en el otro orden} (de $B$ hacia $A$):
+  \[
+    \sqrt{(2 - 4)^2 + (1 - 4)^2} = \sqrt{(-2)^2 + (-3)^2} = \sqrt{4 + 9} = \sqrt{13}.
+  \]
+  Da lo mismo porque el cuadrado de un número negativo es positivo: $(-2)^2 = 4 = 2^2$,
+  y también $(-3)^2 = 9 = 3^2$.
+  \item \textbf{Contando cuadritos} en la \cref{fig:p3-triangulo}: el cateto horizontal ocupa
+  $2$ cuadritos y el vertical $3$, como se calculó.
+  \item \textbf{¿Es razonable?} La distancia debe ser mayor que el cateto más largo ($3$) y menor
+  que la suma de los catetos ($2 + 3 = 5$): en efecto, $3 < 3{,}61 < 5$.
+\end{itemize}
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$d(A,B) = \sqrt{13} \approx 3{,}61$ unidades.
+\end{respuesta}

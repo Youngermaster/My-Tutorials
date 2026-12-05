@@ -1,0 +1,60 @@
+% Punto 9 — Trinomio x^2 + bx + c (I)
+\punto{9}{Trinomio $x^2+bx+c$ (I)}
+
+\begin{enunciado}
+El trinomio $x^2 + 5x + 6$ se puede factorizar como:
+\end{enunciado}
+
+\bloque{Conceptos clave}
+Si multiplicamos dos binomios de la forma $(x + m)(x + n)$ obtenemos
+\begin{align*}
+  (x + m)(x + n) &= x^2 + nx + mx + mn && \text{(propiedad distributiva)}\\
+                 &= x^2 + (m + n)x + mn && \text{(términos semejantes)}
+\end{align*}
+Por eso, para factorizar $x^2 + bx + c$ buscamos \textbf{dos números enteros $m$ y $n$ cuyo
+producto sea $c$ y cuya suma sea $b$}. Entonces $x^2 + bx + c = (x + m)(x + n)$.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Identificamos} $b = 5$ y $c = 6$. Buscamos $m\cdot n = 6$ y $m + n = 5$.
+  \item \textbf{Listamos todas las parejas de enteros cuyo producto es $6$} (positivas y
+        negativas, porque menos por menos también da más) y calculamos su suma:
+        \begin{center}
+        \begin{tabular}{cccc}
+          \toprule
+          $m$ & $n$ & Producto $m\cdot n$ & Suma $m + n$ \\
+          \midrule
+          $1$  & $6$  & $6$ & $7$ \\
+          $2$  & $3$  & $6$ & $\boldsymbol{5}$ \ $\checkmark$ \\
+          $-1$ & $-6$ & $6$ & $-7$ \\
+          $-2$ & $-3$ & $6$ & $-5$ \\
+          \bottomrule
+        \end{tabular}
+        \end{center}
+  \item \textbf{Solo la pareja $2$ y $3$ cumple las dos condiciones:} $2\cdot 3 = 6$ y
+        $2 + 3 = 5$. (Las parejas negativas suman negativo, y aquí la suma debe ser $+5$.)
+  \item \textbf{Escribimos la factorización:}
+        \[
+          x^2 + 5x + 6 = (x + 2)(x + 3).
+        \]
+\end{enumerate}
+
+\bloque{Verificación}
+\textbf{Multiplicando:}
+\begin{align*}
+  (x + 2)(x + 3) &= x\cdot x + x\cdot 3 + 2\cdot x + 2\cdot 3 && \text{(propiedad distributiva)}\\
+                 &= x^2 + 3x + 2x + 6 && \\
+                 &= x^2 + 5x + 6 && \text{($3x + 2x = 5x$)}
+\end{align*}
+\textbf{Con un número} (comprobación rápida): para $x = 1$,
+\[
+  x^2 + 5x + 6 = 1 + 5 + 6 = 12
+  \qquad\text{y}\qquad
+  (x + 2)(x + 3) = 3\cdot 4 = 12. \quad\checkmark
+\]
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$x^2 + 5x + 6 = (x + 2)(x + 3)$
+\end{respuesta}

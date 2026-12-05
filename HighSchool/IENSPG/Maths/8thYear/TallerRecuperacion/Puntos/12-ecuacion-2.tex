@@ -1,0 +1,55 @@
+% Punto 12 — Ecuación lineal II
+\punto{12}{Ecuación lineal (II)}
+
+\begin{enunciado}
+La solución de la ecuación $12x - 5 - 4x = 3x - 10$ es
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{itemize}
+  \item \textbf{Términos semejantes:} tienen la misma parte literal (por ejemplo $12x$ y $-4x$)
+        y se suman o restan sumando o restando sus coeficientes: $12x - 4x = 8x$.
+  \item \textbf{Propiedades de la igualdad} (ver el punto~\ref{punto:11}): podemos sumar, restar,
+        multiplicar o dividir \emph{ambos lados} por lo mismo (dividir solo por algo distinto de
+        cero). ``Transponer'' un término es justamente eso: hacer la misma operación en los dos
+        lados, no moverlo por arte de magia.
+\end{itemize}
+La idea es reunir las $x$ en un lado y los números en el otro.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Reducimos términos semejantes} en el lado izquierdo:
+        \begin{align*}
+          12x - 5 - 4x &= 3x - 10 && \text{(ecuación dada)}\\
+          8x - 5       &= 3x - 10 && \text{($12x - 4x = 8x$)}
+        \end{align*}
+  \item \textbf{Llevamos las $x$ a la izquierda} restando $3x$ en ambos lados:
+        \begin{align*}
+          8x - 5 - 3x &= 3x - 10 - 3x && \text{(restamos $3x$ en ambos lados)}\\
+          5x - 5      &= -10 && \text{($8x - 3x = 5x$ y $3x - 3x = 0$)}
+        \end{align*}
+  \item \textbf{Llevamos los números a la derecha} sumando $5$ en ambos lados:
+        \begin{align*}
+          5x - 5 + 5 &= -10 + 5 && \text{(sumamos $5$ en ambos lados)}\\
+          5x         &= -5 && \text{($-5 + 5 = 0$ y $-10 + 5 = -5$)}
+        \end{align*}
+  \item \textbf{Dejamos la $x$ sola} dividiendo ambos lados entre $5$:
+        \begin{align*}
+          \frac{5x}{5} &= \frac{-5}{5} && \text{(dividimos entre $5$ en ambos lados)}\\
+          x            &= -1 && \text{($\tfrac{5}{5} = 1$ y $\tfrac{-5}{5} = -1$)}
+        \end{align*}
+\end{enumerate}
+
+\bloque{Verificación}
+Sustituimos $x = -1$ en cada lado de la ecuación \emph{original}:
+\begin{align*}
+  \text{Lado izquierdo: } & 12(-1) - 5 - 4(-1) = -12 - 5 + 4 = -13,\\
+  \text{Lado derecho: }   & 3(-1) - 10 = -3 - 10 = -13.
+\end{align*}
+Los dos lados dan $-13$, así que $x = -1$ sí es la solución. $\checkmark$
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$x = -1$
+\end{respuesta}

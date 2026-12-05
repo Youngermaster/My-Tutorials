@@ -1,0 +1,83 @@
+% Punto 6 — Factor común
+\punto{6}{Factor común}
+
+\begin{enunciado}
+Al factorizar $-5x^4y^2 + 15x^2y^2 - 10xy^4$ usando factor común se obtiene:
+\end{enunciado}
+
+\bloque{Conceptos clave}
+\begin{definicion}
+\emph{Factorizar} es escribir una expresión como una \emph{multiplicación}. Sacar
+\emph{factor común} es la propiedad distributiva leída al revés:
+\[
+  a\cdot b + a\cdot c = a\,(b + c).
+\]
+\end{definicion}
+El factor común máximo (FCM) de varios términos se arma en dos partes:
+\begin{itemize}
+  \item \textbf{Parte numérica:} el máximo común divisor (MCD) de los coeficientes.
+  \item \textbf{Parte literal:} cada letra que aparece en \emph{todos} los términos, con el
+        \emph{menor} exponente con que aparece.
+\end{itemize}
+Para dividir potencias de la misma base se \emph{restan} los exponentes:
+$\dfrac{x^m}{x^n} = x^{m-n}$ (con $x \neq 0$; y $x^0 = 1$).
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Parte numérica.} Los coeficientes son $-5$, $15$ y $-10$. Miramos sus valores
+        sin signo: $5$, $15$ y $10$. Los divisores de $5$ son $1$ y $5$; el $5$ divide a $15$
+        ($15 = 5\cdot 3$) y a $10$ ($10 = 5\cdot 2$). Entonces
+        \[
+          \operatorname{MCD}(5, 15, 10) = 5.
+        \]
+  \item \textbf{Parte literal.} Revisamos cada letra en los tres términos:
+        \begin{center}
+        \begin{tabular}{lccc}
+          \toprule
+          Letra & $-5x^4y^2$ & $15x^2y^2$ & $-10xy^4$ \\
+          \midrule
+          $x$ & $x^4$ & $x^2$ & $x^1$ \\
+          $y$ & $y^2$ & $y^2$ & $y^4$ \\
+          \bottomrule
+        \end{tabular}
+        \end{center}
+        Las dos letras están en los tres términos. El menor exponente de $x$ es $1$ y el
+        menor exponente de $y$ es $2$. La parte literal común es $x\,y^2$.
+  \item \textbf{Factor común máximo:} $5xy^2$. Como el primer término es negativo, conviene
+        sacar $-5xy^2$; así el primer término que queda dentro del paréntesis es positivo.
+  \item \textbf{Dividimos cada término entre $-5xy^2$} (dividimos los números y restamos
+        los exponentes de cada letra; recuerda que menos entre menos da más):
+        \begin{align*}
+          \frac{-5x^4y^2}{-5xy^2} &= \frac{-5}{-5}\cdot x^{4-1}\cdot y^{2-2} = 1\cdot x^3\cdot y^0 = x^3, \\[4pt]
+          \frac{15x^2y^2}{-5xy^2} &= \frac{15}{-5}\cdot x^{2-1}\cdot y^{2-2} = -3\cdot x^1\cdot y^0 = -3x, \\[4pt]
+          \frac{-10xy^4}{-5xy^2}  &= \frac{-10}{-5}\cdot x^{1-1}\cdot y^{4-2} = 2\cdot x^0\cdot y^2 = 2y^2.
+        \end{align*}
+  \item \textbf{Escribimos el factor común por fuera y los cocientes dentro del paréntesis:}
+        \[
+          -5x^4y^2 + 15x^2y^2 - 10xy^4 = -5xy^2\,\bigl(x^3 - 3x + 2y^2\bigr).
+        \]
+\end{enumerate}
+
+\bloque{Verificación}
+Aplicamos la propiedad distributiva (multiplicamos $-5xy^2$ por cada término del paréntesis,
+sumando exponentes de la misma base):
+\begin{align*}
+  -5xy^2\cdot x^3     &= -5x^{1+3}y^2 = -5x^4y^2, \\
+  -5xy^2\cdot(-3x)    &= +15x^{1+1}y^2 = 15x^2y^2, \\
+  -5xy^2\cdot 2y^2    &= -10x\,y^{2+2} = -10xy^4.
+\end{align*}
+Sumando: $-5x^4y^2 + 15x^2y^2 - 10xy^4$, que es exactamente la expresión original.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+$-5x^4y^2 + 15x^2y^2 - 10xy^4 = -5xy^2\,\bigl(x^3 - 3x + 2y^2\bigr)$
+\end{respuesta}
+
+\begin{nota}
+También es correcto escribir $5xy^2\,\bigl(-x^3 + 3x - 2y^2\bigr)$: es la misma factorización,
+solo que el signo menos quedó dentro del paréntesis (multiplica y verás que da lo mismo).
+En ambos casos la factorización está completa, porque dentro del paréntesis ya no hay factor
+común: $\operatorname{MCD}(1, 3, 2) = 1$ y ninguna letra aparece en los tres términos
+($x^3$ y $3x$ no tienen $y$; $2y^2$ no tiene $x$).
+\end{nota}

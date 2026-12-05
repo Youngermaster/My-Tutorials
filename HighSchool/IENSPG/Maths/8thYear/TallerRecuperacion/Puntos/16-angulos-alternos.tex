@@ -1,0 +1,151 @@
+% Punto 16 — Ángulos alternos externos
+\punto{16}{Ángulos alternos externos}
+
+\begin{enunciado}
+En la siguiente imagen, ¿cuáles son los ángulos alternos externos?
+\end{enunciado}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.62, line width=0.9pt]
+    % Dos rectas horizontales y una transversal que sube hacia la derecha
+    \coordinate (I) at (5.15,-1.75);  % intersección de arriba
+    \coordinate (J) at (4.05,-4.80);  % intersección de abajo
+    \draw (0.6,-1.75) -- (8.55,-1.75);
+    \draw (0.6,-4.80) -- (8.55,-4.80);
+    \draw ($(I)!-0.58!(J)$) -- ($(J)!-0.52!(I)$);
+    % Etiquetas (sobre la bisectriz de cada ángulo; la transversal forma 70° con la horizontal)
+    \foreach \p/\n in {I/a, J/e} \node at ($(\p)+(125:0.62)$) {$\n$};
+    \foreach \p/\n in {I/b, J/f} \node at ($(\p)+(35:0.62)$)  {$\n$};
+    \foreach \p/\n in {I/c, J/g} \node at ($(\p)+(215:0.62)$) {$\n$};
+    \foreach \p/\n in {I/d, J/h} \node at ($(\p)+(305:0.62)$) {$\n$};
+  \end{tikzpicture}
+  \caption{Figura del enunciado (redibujada).}
+  \label{fig:p16}
+\end{figure}
+
+\bloque{Conceptos clave}
+Cuando una recta (la \emph{transversal}) corta a otras dos rectas, se forman $8$ ángulos: $4$ en
+cada punto de corte. En la figura, en el corte de arriba están $a$ (arriba a la izquierda),
+$b$ (arriba a la derecha), $c$ (abajo a la izquierda) y $d$ (abajo a la derecha); en el corte de
+abajo, en las mismas posiciones, están $e$, $f$, $g$ y $h$.
+
+\begin{definicion}
+Sea una transversal que corta a dos rectas.
+\begin{itemize}
+  \item Un ángulo es \textbf{interno} si queda \emph{entre} las dos rectas, y \textbf{externo}
+  si queda \emph{por fuera} de ellas (encima de la recta de arriba o debajo de la de abajo).
+  \item Dos ángulos son \textbf{alternos} si están en \emph{lados opuestos} de la transversal
+  (uno a la izquierda y otro a la derecha) y en \emph{distinto} punto de corte.
+  \item Por tanto, dos ángulos son \textbf{alternos externos} si los dos son externos, están en
+  lados opuestos de la transversal y en distinto punto de corte.
+\end{itemize}
+\end{definicion}
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item \textbf{Clasificamos los $8$ ángulos} según dos preguntas: ¿está entre las rectas o por
+  fuera? y ¿está a la izquierda o a la derecha de la transversal? (Tabla~\ref{tab:p16}).
+
+  \begin{table}[H]
+    \centering
+    \begin{tabular}{cccc}
+      \toprule
+      Ángulo & Punto de corte & ¿Entre las rectas o por fuera? & Lado de la transversal \\
+      \midrule
+      $a$ & arriba & externo (encima de la recta de arriba) & izquierda \\
+      $b$ & arriba & externo (encima de la recta de arriba) & derecha \\
+      $c$ & arriba & interno & izquierda \\
+      $d$ & arriba & interno & derecha \\
+      $e$ & abajo  & interno & izquierda \\
+      $f$ & abajo  & interno & derecha \\
+      $g$ & abajo  & externo (debajo de la recta de abajo) & izquierda \\
+      $h$ & abajo  & externo (debajo de la recta de abajo) & derecha \\
+      \bottomrule
+    \end{tabular}
+    \caption{Clasificación de los ocho ángulos de la \cref{fig:p16}.}
+    \label{tab:p16}
+  \end{table}
+
+  Resumen: los \textbf{externos} son $a$, $b$, $g$, $h$ y los \textbf{internos} son $c$, $d$, $e$, $f$.
+
+  \item \textbf{Formamos las parejas de externos que sean alternas.} De los externos, $a$ y $b$
+  están en el corte de arriba, y $g$ y $h$ en el de abajo. Hay que tomar uno de arriba y uno de
+  abajo que estén en lados opuestos de la transversal:
+  \begin{itemize}
+    \item $a$ (izquierda, arriba) con $h$ (derecha, abajo): \textbf{alternos externos}.
+    \item $b$ (derecha, arriba) con $g$ (izquierda, abajo): \textbf{alternos externos}.
+    \item $a$ con $g$, o $b$ con $h$: no, porque están del \emph{mismo} lado de la transversal.
+    \item $a$ con $b$, o $g$ con $h$: no, porque están en el \emph{mismo} punto de corte (son
+    ángulos adyacentes, que juntos forman un ángulo llano de $180^\circ$).
+  \end{itemize}
+
+  \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[scale=0.62, line width=0.9pt]
+      \coordinate (I) at (5.15,-1.75);
+      \coordinate (J) at (4.05,-4.80);
+      % Franja interior (entre las dos rectas)
+      \fill[gray!10] (0.6,-1.75) rectangle (8.55,-4.80);
+      \node[gray, font=\footnotesize] at (1.9,-3.28) {zona interna};
+      \node[gray, font=\footnotesize] at (1.9,-0.85) {zona externa};
+      \node[gray, font=\footnotesize] at (1.9,-5.70) {zona externa};
+      % Pareja a-h (rojo) y pareja b-g (azul)
+      \fill[Red-joyful!45] (I) -- ++(70:0.95) arc[start angle=70, end angle=180, radius=0.95] -- cycle;
+      \fill[Red-joyful!45] (J) -- ++(250:0.95) arc[start angle=250, end angle=360, radius=0.95] -- cycle;
+      \fill[blue!30] (I) -- ++(0:0.95) arc[start angle=0, end angle=70, radius=0.95] -- cycle;
+      \fill[blue!30] (J) -- ++(180:0.95) arc[start angle=180, end angle=250, radius=0.95] -- cycle;
+      % Rectas
+      \draw (0.6,-1.75) -- (8.55,-1.75);
+      \draw (0.6,-4.80) -- (8.55,-4.80);
+      \draw ($(I)!-0.58!(J)$) -- ($(J)!-0.52!(I)$);
+      \foreach \p/\n in {I/a, J/e} \node at ($(\p)+(125:0.62)$) {$\n$};
+      \foreach \p/\n in {I/b, J/f} \node at ($(\p)+(35:0.62)$)  {$\n$};
+      \foreach \p/\n in {I/c, J/g} \node at ($(\p)+(215:0.62)$) {$\n$};
+      \foreach \p/\n in {I/d, J/h} \node at ($(\p)+(305:0.62)$) {$\n$};
+    \end{tikzpicture}
+    \caption{Los ángulos alternos externos: la pareja $a$ y $h$ (rojo) y la pareja $b$ y $g$
+    (azul). Ambas parejas están en la zona externa y en lados opuestos de la transversal.}
+    \label{fig:p16-solucion}
+  \end{figure}
+
+  \item \textbf{Para no confundirse} con otras parejas que también tienen nombre:
+  \begin{itemize}
+    \item \emph{Alternos internos} (internos, lados opuestos): $c$ y $f$; $d$ y $e$.
+    \item \emph{Correspondientes} (misma posición en cada punto de corte): $a$ y $e$; $b$ y $f$;
+    $c$ y $g$; $d$ y $h$.
+  \end{itemize}
+\end{enumerate}
+
+\begin{propiedad}
+Si las dos rectas cortadas por la transversal son \textbf{paralelas}, los ángulos alternos
+externos son congruentes (miden lo mismo): $a = h$ y $b = g$.
+\end{propiedad}
+\textit{Justificación.} En el corte de arriba, $a$ y $d$ son opuestos por el vértice, así que
+$a = d$. Si las rectas son paralelas, los ángulos correspondientes son iguales, así que $d = h$.
+Juntando: $a = d = h$. De la misma forma, $b = c$ (opuestos por el vértice) y $c = g$
+(correspondientes), luego $b = g$.
+
+\bloque{Verificación}
+Revisamos cada pareja con las tres condiciones de la definición:
+\begin{itemize}
+  \item $a$ y $h$: ambos externos ($a$ encima de la recta de arriba, $h$ debajo de la de abajo);
+  $a$ a la izquierda y $h$ a la derecha de la transversal; distinto punto de corte. \checkmark
+  \item $b$ y $g$: ambos externos; $b$ a la derecha y $g$ a la izquierda; distinto punto de
+  corte. \checkmark
+\end{itemize}
+No hay más parejas posibles: solo hay $4$ ángulos externos, y ya vimos que las otras
+combinaciones fallan alguna condición.
+
+\textit{Verificado formalmente en Lean~4: ver \cref{apendice:lean}.}
+
+\begin{respuesta}
+Hay dos parejas de ángulos alternos externos: \textbf{($a$, $h$)} y \textbf{($b$, $g$)}.
+\end{respuesta}
+
+\begin{nota}
+El enunciado no dice que las dos rectas sean paralelas (aunque en el dibujo lo parecen). Esto no
+cambia la respuesta: la definición de ``alternos externos'' depende solo de la \emph{posición}
+de los ángulos, no del paralelismo. Lo que sí necesita que las rectas sean paralelas es la
+propiedad de que esos ángulos \emph{midan lo mismo} ($a = h$ y $b = g$).
+\end{nota}
