@@ -1,0 +1,34 @@
+% Front page adapted from LaTex-Note-Taking-Template/General_Version/Chapters/0. Frontpage.tex
+\begin{titlepage}
+\centering
+
+\begin{tikzpicture}
+\node[inner sep=0pt] (logo) at (0,0)
+    {\includegraphics[width=.22\textwidth]{Figures/Original/escudo.png}};
+\node[text width = 0.55\textwidth, right = of logo](title){\sffamily\huge\reporttitle};
+\node[text width = 0.55\textwidth, yshift = 0.75cm, below = of title](subtitle){\sffamily\Large \reportsubtitle};
+\gettikzxy{(subtitle.south)}{\subtitlex}{\subtitley}
+\gettikzxy{(title.north)}{\titlex}{\titley}
+\draw[line width=1mm, Red-joyful]($(logo.east)!0.5!(title.west)$) +(0,\subtitley) -- +(0,\titley);
+\end{tikzpicture}
+
+\vspace{3cm}
+
+{\sffamily\Large \reportteachers \par}
+\vspace{0.6cm}
+{\sffamily\large Área: Matemáticas \quad$\cdot$\quad Taller de recuperación \par}
+\vspace{1.2cm}
+\begin{minipage}{0.8\textwidth}
+\sffamily\small
+Cada punto contiene: el \textbf{enunciado} original, los \textbf{conceptos clave}, la
+\textbf{solución paso a paso}, una \textbf{verificación} y la \textbf{respuesta} final.
+Los resultados numéricos y algebraicos se comprobaron además con el asistente de
+demostraciones \textbf{Lean~4} (ver el Apéndice).
+\end{minipage}
+
+\vspace{1cm}
+{\sffamily\large\color{gray!70!black}\placeanddate\par}
+
+\tikz[remember picture,overlay]\node[anchor=south,inner sep=0pt] at (current page.south) {\includegraphics[width=\paperwidth]{Figures/0. General/banner.png}};
+
+\end{titlepage}

@@ -1,0 +1,4 @@
+build/
+verificacion/.lake/
+*.fdb_latexmk
+*.synctex.gz

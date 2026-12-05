@@ -1,0 +1,44 @@
+% Fórmulas que el taller entrega "a tener en cuenta", escritas con precisión.
+\section*{Fórmulas a tener en cuenta}
+\addcontentsline{toc}{section}{Fórmulas a tener en cuenta}
+
+El taller entrega las siguientes fórmulas. Las reescribimos aquí con la notación que se usa en
+todo el documento y con las condiciones bajo las cuales son válidas.
+
+Los enunciados de cada punto se copian del taller tal como están, corrigiendo solo la notación
+matemática ($x^2$ en lugar de ``x2'', coma decimal) y la ortografía.
+
+\bloque{Teorema de Pitágoras}
+\begin{teorema}
+En un triángulo rectángulo con catetos $a$ y $b$ e hipotenusa $c$ (el lado opuesto al ángulo recto)
+se cumple $a^2 + b^2 = c^2$.
+\end{teorema}
+Como las longitudes son números positivos, al despejar se obtiene
+\[
+  c = \sqrt{a^2 + b^2}, \qquad a = \sqrt{c^2 - b^2}, \qquad b = \sqrt{c^2 - a^2}.
+\]
+(En la versión impresa del taller las fórmulas de $a$ y de $b$ aparecen superpuestas; estas son
+las fórmulas correctas.)
+
+\bloque{Distancia entre dos puntos del plano cartesiano}
+Si $A = (x_1, y_1)$ y $B = (x_2, y_2)$, entonces
+\[
+  d(A,B) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.
+\]
+Esta fórmula es el teorema de Pitágoras aplicado al triángulo rectángulo cuyos catetos miden
+$|x_2 - x_1|$ (horizontal) y $|y_2 - y_1|$ (vertical).
+
+\bloque{Factorial}
+Para un número natural $n$: $n! = n \cdot (n-1) \cdots 2 \cdot 1$, y por convención $0! = 1$.
+Por ejemplo, $5! = 5\cdot4\cdot3\cdot2\cdot1 = 120$.
+
+\bloque{Permutaciones y combinaciones}
+Para escoger $r$ objetos entre $n$ objetos distintos ($0 \le r \le n$):
+\[
+  {}_{n}P_{r} = \frac{n!}{(n-r)!}
+  \qquad\text{(importa el orden)},
+  \qquad\qquad
+  {}_{n}C_{r} = \frac{n!}{r!\,(n-r)!}
+  \qquad\text{(no importa el orden)}.
+\]
+Se cumple ${}_{n}P_{r} = r! \cdot {}_{n}C_{r}$: cada grupo de $r$ objetos se puede ordenar de $r!$ maneras.

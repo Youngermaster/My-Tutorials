@@ -1,0 +1,45 @@
+% ============================================================================
+% PLANTILLA DE ESTILO (no se incluye en main.tex). Cada punto sigue esta forma.
+% Archivo: Puntos/NN-nombre.tex  — un archivo por punto, sin \documentclass.
+% ============================================================================
+\punto{99}{Título corto del punto}
+
+\begin{enunciado}
+Texto del enunciado copiado literalmente del taller (corrigiendo solo la notación:
+$x^2$ en lugar de ``x2'').
+\end{enunciado}
+
+% Figura (si el punto tiene una): redibujada en TikZ, fiel al original.
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    % ...
+  \end{tikzpicture}
+  \caption{Figura del enunciado (redibujada).}
+  \label{fig:p99}
+\end{figure}
+
+\bloque{Conceptos clave}
+Una o dos ideas: la definición o el teorema que se usa, en palabras sencillas.
+
+\bloque{Solución paso a paso}
+\begin{enumerate}
+  \item Cada paso dice \emph{qué} se hace y \emph{por qué} (propiedad usada).
+  \item Las cuentas no se saltan:
+  \begin{align*}
+    12x - 5 - 4x &= 3x - 10 && \text{(ecuación dada)}\\
+    8x - 5       &= 3x - 10 && \text{(se reducen términos semejantes: } 12x - 4x = 8x\text{)}
+  \end{align*}
+\end{enumerate}
+
+\bloque{Verificación}
+Se comprueba el resultado por un camino independiente (sustituir, expandir, sumar, etc.).
+
+\begin{respuesta}
+$x = -1$
+\end{respuesta}
+
+% Solo si el enunciado es ambiguo o admite otra lectura:
+\begin{nota}
+Explicación breve de la ambigüedad y de la respuesta bajo la otra lectura.
+\end{nota}

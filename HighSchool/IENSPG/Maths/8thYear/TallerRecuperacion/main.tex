@@ -1,0 +1,46 @@
+% Taller de recuperación — Matemáticas 8° (IENSPG). Solución paso a paso.
+% Build: ./build.sh   (pdfLaTeX inside Docker; see Dockerfile)
+\documentclass[a4paper, table, 11pt]{article}
+\input{General/Preamble}
+\input{General/Settings}
+\begin{document}
+
+\input{Portada}
+\newpage
+
+{\hypersetup{linkcolor=black}\pagenumbering{roman}\tableofcontents}
+\newpage
+\pagenumbering{arabic}
+
+\input{Puntos/00-formulas}
+
+\input{Puntos/01-tales}
+\input{Puntos/02-pitagoras-letra-n}
+\input{Puntos/03-distancia}
+\input{Puntos/04-conteo-helados}
+\input{Puntos/05-combinaciones-marcadores}
+\input{Puntos/06-factor-comun}
+\input{Puntos/07-diferencia-cuadrados-1}
+\input{Puntos/08-diferencia-cuadrados-2}
+\input{Puntos/09-trinomio-1}
+\input{Puntos/10-trinomio-2}
+\input{Puntos/11-ecuacion-1}
+\input{Puntos/12-ecuacion-2}
+\input{Puntos/13-venn-solo-x}
+\input{Puntos/14-venn-y}
+\input{Puntos/15-venn-solo-z}
+\input{Puntos/16-angulos-alternos}
+\input{Puntos/17-suma-polinomios-1}
+\input{Puntos/18-terminos-semejantes}
+\input{Puntos/19-suma-polinomios-2}
+\input{Puntos/20-circo}
+\input{Puntos/21-reales-verdadera}
+\input{Puntos/22-conjuntos-falsa}
+\input{Puntos/23-racional}
+\input{Puntos/24-irracional}
+
+\clearpage
+\appendix
+\input{Puntos/A-lean}
+
+\end{document}

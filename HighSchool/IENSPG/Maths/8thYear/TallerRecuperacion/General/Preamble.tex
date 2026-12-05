@@ -1,0 +1,55 @@
+% Preamble adapted from LaTex-Note-Taking-Template/General_Version/General/Preamble.tex
+% Changes: pdfLaTeX + T1/lmodern, Spanish babel, tcolorbox boxes for the solution "house style",
+% extra TikZ libraries for the redrawn figures. Bibliography packages removed (no references).
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% es-nodecimaldot: "." in math stays a dot (we write thousands as 188.500, decimals as 3{,}61)
+% es-nolists: keep the template's own list labels;  es-noshorthands: TikZ-safe
+\usepackage[spanish, es-nodecimaldot, es-nolists, es-noshorthands, es-tabla]{babel}
+
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{mathtools}  % \coloneqq, \underbrace helpers, \cancel-free alignment tools
+\usepackage{cancel}     % \cancel{} to show simplifications
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage{tabularx}
+\usepackage{tabu}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage[margin = 2.5cm, headheight=22pt]{geometry}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{appendix}
+\usepackage{fancyhdr}
+\usepackage[shortlabels]{enumitem}
+\usepackage{needspace}
+\usepackage{multicol}
+
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning, calc, arrows.meta, angles, quotes, intersections, decorations.pathreplacing, patterns}
+
+\usepackage{hyperref}
+\usepackage[spanish, noabbrev, capitalise]{cleveref}
+% babel's es-tabla renames captions to "Tabla"; make \cref agree (cleveref's Spanish default is "cuadro")
+\crefname{table}{tabla}{tablas}
+\Crefname{table}{Tabla}{Tablas}
+
+% Used by the front page to compute coordinates (from the original template)
+\makeatletter
+\newcommand{\gettikzxy}[3]{%
+  \tikz@scan@one@point\pgfutil@firstofone#1\relax
+  \edef#2{\the\pgf@x}%
+  \edef#3{\the\pgf@y}%
+}
+\makeatother

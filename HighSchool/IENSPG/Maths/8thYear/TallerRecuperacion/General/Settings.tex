@@ -1,0 +1,86 @@
+% Settings adapted from LaTex-Note-Taking-Template/General_Version/General/Settings.tex
+
+\newcommand\reporttitle{Taller de recuperación: solución paso a paso}
+\newcommand\reportshorttitle{Taller de recuperación --- Matemáticas 8°}
+\newcommand\reportsubtitle{Matemáticas --- Grado 8° \\[2pt] \normalsize Institución Educativa Nuestra Señora del Pilar de Guatapé (IENSPG)}
+\newcommand\reportteachers{Docentes: Ronney Gutiérrez --- Andrea Yepes}
+\newcommand\placeanddate{Guatapé, Antioquia --- diciembre de 2026}
+
+\definecolor{Red-joyful}{RGB}{253, 69, 86}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=Red-joyful,
+    urlcolor=Red-joyful,
+    citecolor=Red-joyful,
+    pdftitle={Taller de recuperación de Matemáticas 8° - Solución},
+    pdflang={es-CO}
+}
+\urlstyle{same}
+
+\renewcommand{\labelitemi}{\scriptsize\textcolor{Red-joyful}{$\blacksquare$}}
+\renewcommand{\labelitemii}{\scriptsize\textcolor{Red-joyful}{$\square$}}
+\renewcommand{\labelitemiii}{\textcolor{Red-joyful}{$\circ$}}
+
+\setlist[enumerate,1]{label=\textbf{\textcolor{Red-joyful}{\arabic*.}}}
+\setlist[enumerate,2]{label=\textbf{\textcolor{Red-joyful}{\alph*)}}}
+\setlist[enumerate,3]{label=\textbf{\textcolor{Red-joyful}{\roman*.}}}
+
+\counterwithin{equation}{section}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\includegraphics[height=18pt]{Figures/Original/escudo.png}}
+\rhead{\reportshorttitle}
+\renewcommand{\footrulewidth}{0.4pt}
+\cfoot{Página \thepage}
+
+\titleformat{\section}{\sffamily\color{Red-joyful}\Large\bfseries}{\thesection\enskip\color{gray}\textbar\enskip}{0cm}{}
+\titleformat{\subsection}{\sffamily\color{Red-joyful}\large\bfseries}{\thesubsection\enskip\color{gray}\textbar\enskip}{0cm}{}
+\titleformat{\subsubsection}{\sffamily\color{Red-joyful}\bfseries}{\thesubsubsection\enskip\color{gray}\textbar\enskip}{0cm}{}
+
+\DeclareCaptionFont{Red-joyful}{\color{Red-joyful}}
+\captionsetup{labelfont={Red-joyful,bf}}
+
+\setlength\parindent{0pt}
+\setlength\parskip{4pt}
+\setcounter{tocdepth}{1}
+
+% ---------------------------------------------------------------------------
+% House style for every point (see Puntos/_PLANTILLA.tex)
+% ---------------------------------------------------------------------------
+
+% \punto{<número>}{<título corto>}: starts point N as section N (numbers always match the workshop)
+\newcommand{\punto}[2]{%
+  \needspace{0.3\textheight}%
+  \setcounter{section}{\numexpr#1-1\relax}%
+  \section{#2}\label{punto:#1}}
+
+% Small coloured heading inside a point: \bloque{Conceptos clave}, \bloque{Solución paso a paso}, ...
+\newcommand{\bloque}[1]{\par\needspace{4\baselineskip}\medskip{\sffamily\bfseries\color{Red-joyful}#1}\par\smallskip}
+
+% Statement, copied verbatim from the workshop
+\newtcolorbox{enunciado}{enhanced, colback=gray!6, colframe=gray!60,
+  boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fontupper=\itshape, before skip=6pt, after skip=8pt}
+
+% Final answer
+\newtcolorbox{respuesta}{enhanced, colback=Red-joyful!6, colframe=Red-joyful,
+  boxrule=0.8pt, arc=2pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+  title={\sffamily\bfseries Respuesta}, fonttitle=\sffamily\bfseries, coltitle=white,
+  before skip=8pt, after skip=10pt}
+
+% Remarks about ambiguous statements or alternative readings
+\newtcolorbox{nota}{enhanced, breakable, colback=yellow!8, colframe=orange!70!black,
+  boxrule=0pt, leftrule=3pt, arc=0pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+  title={\sffamily\bfseries Nota}, fonttitle=\sffamily\bfseries, coltitle=orange!70!black,
+  colbacktitle=yellow!8, attach title to upper={\ }, before skip=6pt, after skip=8pt}
+
+% Theorem-like environments (Spanish names)
+\theoremstyle{definition}
+\newtheorem*{definicion}{Definición}
+\newtheorem*{teorema}{Teorema}
+\newtheorem*{propiedad}{Propiedad}
+\newtheorem*{lema}{Lema}
