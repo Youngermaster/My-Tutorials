@@ -1,0 +1,170 @@
+\section{Verificación formal en Lean 4}\label{apendice:lean}
+% Apéndice: verificación formal (Writer E). Fuentes en verificacion/ ; se reproduce con verificacion/run.sh
+
+\textbf{Lean~4} es un lenguaje de programación que también es un \emph{asistente de demostración}: en él
+se escriben enunciados matemáticos y sus demostraciones, y un programa pequeño (el \emph{núcleo})
+comprueba cada paso lógico hasta llegar a los axiomas. \textbf{Mathlib} es la gran biblioteca de
+matemáticas de Lean, con los números reales, las raíces, las series, la geometría euclídea, etc.
+Que una respuesta esté ``verificada'' quiere decir aquí que su enunciado (el de la tercera columna
+de las tablas) fue comprobado por el computador a partir de los axiomas, sin pasos omitidos y sin
+confiar en la persona que escribió la prueba. La verificación cubre las \emph{cuentas} y los
+\emph{enunciados} de cada punto; traducir el problema a una ecuación (leer el diagrama de Venn, plantear
+la ecuación del circo) es trabajo humano, explicado en cada punto. En geometría solo se verifican
+consecuencias aritméticas: del teorema de Tales (punto~\ref{punto:1}) solo la proporción, y del punto~\ref{punto:16}
+solo la clasificación de los ocho ángulos por su posición, no la igualdad de sus medidas; Pitágoras
+(punto~\ref{punto:2}) se verifica además como teorema de Mathlib en un espacio euclídeo. No hay
+resultados citados sin prueba: incluso la irracionalidad de $e$, que Mathlib no trae, se demuestra
+en el proyecto.
+
+\bloque{Cómo reproducirlo}
+Solo se necesita Docker (nada se instala en el equipo). Desde la carpeta del taller:
+\begin{verbatim}
+cd verificacion && ./run.sh
+\end{verbatim}
+El script construye la imagen, descarga la caché de Mathlib, compila con \texttt{lake build} y falla si
+las fuentes contienen \texttt{sorry}, \texttt{admit} o \texttt{axiom}, si la compilación muestra alguna
+advertencia, o si algún teorema depende de axiomas distintos de los tres estándar de Lean
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), que es lo que reporta
+\texttt{\#print axioms} para los 47 teoremas. Los resultados que vienen de Mathlib se usan desde su
+caché precompilada, que el núcleo de Lean ya revisó al compilar Mathlib.
+\begin{itemize}
+  \item Lean: \texttt{leanprover/lean4:v4.36.0} (commit \texttt{611c117b}).
+  \item Mathlib: etiqueta \texttt{v4.36.0}, commit \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+  \item Fuentes: \texttt{verificacion/Taller/*.lean}; un comentario en español en cada teorema indica el punto.
+\end{itemize}
+
+\bloque{Qué no se verificó}
+\begin{itemize}
+  \item \textbf{Tales (punto~\ref{punto:1}):} el teorema de las paralelas cortadas por secantes no se
+    formalizó; solo la proporción $\tfrac{7}{21}=\tfrac{x}{30}$ que se obtiene con él.
+  \item \textbf{Ángulos (punto~\ref{punto:16}):} se verificó cuáles parejas son alternas externas según
+    su posición. Que esos ángulos \emph{midan lo mismo} cuando las rectas son paralelas no se formalizó.
+  \item \textbf{Lectura de los enunciados:} pasar del texto a la ecuación (por ejemplo, qué número va en
+    cada región del diagrama de Venn) lo hace una persona; Lean verifica lo que sigue después.
+\end{itemize}
+Lean no encontró ningún desacuerdo con las respuestas del taller.
+
+\bloque{Teoremas verificados}
+En las tablas, $x \in \mathbb{Q}$ abrevia ``existe $q \in \mathbb{Q}$ con $q = x$'' y $x \in \mathbb{I}$
+significa ``$x$ es irracional'' (en Mathlib, \texttt{Irrational x}: $x$ es real y no es racional).
+Las ecuaciones se enuncian con $\iff$: eso prueba a la vez que la respuesta cumple la ecuación y que es
+la \emph{única} solución.
+
+\newcommand{\leanname}[1]{\texttt{#1}}
+\newcolumntype{N}{>{\raggedright\arraybackslash\footnotesize}p{4.0cm}}
+\newcolumntype{T}{>{\raggedright\arraybackslash\footnotesize}p{3.1cm}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\caption{Puntos 1 a 5: geometría y conteo.}
+\label{tab:lean-1}
+\begin{tabularx}{\textwidth}{@{}c N Y T@{}}
+\toprule
+Punto & Teorema en Lean & Enunciado verificado & Táctica principal \\
+\midrule
+1 & \leanname{p01\_tales} & $\forall x\in\mathbb{R},\ \tfrac{7}{21}=\tfrac{x}{30}\iff x=10$ & \leanname{linarith} \\
+2 & \leanname{p02\_pitagoras} & $\sqrt{20^2+15^2}=25$ & \leanname{Real.sqrt\_sq}, \leanname{norm\_num} \\
+2 & \leanname{p02\_pitagoras\_geometrico} & En todo espacio euclídeo: $\angle ABC=\tfrac{\pi}{2}$, $AB=20$, $BC=15$ $\implies AC=25$ & Pitágoras de Mathlib, \leanname{nlinarith} \\
+3 & \leanname{p03\_distancia} & $\sqrt{(4-2)^2+(4-1)^2}=\sqrt{13}$ & \leanname{norm\_num} \\
+3 & \leanname{p03\_cotas} & $3{,}605<\sqrt{13}<3{,}61$ & \leanname{Real.lt\_sqrt}, \leanname{norm\_num} \\
+3 & \leanname{p03\_distancia\_plano} & En $\mathbb{R}^2$ euclídeo: $d\big((2,1),(4,4)\big)=\sqrt{13}$ & \leanname{EuclideanSpace.\allowbreak dist\_eq} \\
+4 & \leanname{p04\_cardinales} & $|\text{Sabor}|=4$ y $|\text{Topping}|=3$ (tipos con 4 y 3 elementos) & \leanname{rfl} \\
+4 & \leanname{p04\_helados} & $|\text{Sabor}\times\text{Topping}|=12$ & \leanname{Fintype.card\_prod} \\
+5 & \leanname{p05\_marcadores} & Hay $10$ subconjuntos de $2$ elementos de $\{0,1,2,3,4\}$; $\binom{5}{2}=10$; $5\cdot 4=20$ & \leanname{card\_powersetCard}, \leanname{rfl} \\
+5 & \leanname{p05\_ordenados} & Hay $20$ pares ordenados $(i,j)$ con $i\neq j$ en $\{0,\dots,4\}$ & \leanname{decide} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\caption{Puntos 6 a 12: factorización y ecuaciones.}
+\label{tab:lean-2}
+\begin{tabularx}{\textwidth}{@{}c N Y T@{}}
+\toprule
+Punto & Teorema en Lean & Enunciado verificado & Táctica principal \\
+\midrule
+6 & \leanname{p06\_factor\_comun} & $\forall x,y\in\mathbb{R}$: $-5x^4y^2+15x^2y^2-10xy^4=-5xy^2(x^3-3x+2y^2)$ & \leanname{ring} \\
+7 & \leanname{p07\_diferencia\_cuadrados} & $\forall a,b\in\mathbb{R}$: $36a^2-64b^2=(6a-8b)(6a+8b)=4(3a-4b)(3a+4b)$ & \leanname{ring} \\
+8 & \leanname{p08\_diferencia\_cuadrados} & $\forall x,y\in\mathbb{R}$: $16x^2-49y^2=(4x-7y)(4x+7y)$ & \leanname{ring} \\
+9 & \leanname{p09\_trinomio} & $\forall x\in\mathbb{R}$: $x^2+5x+6=(x+2)(x+3)$ & \leanname{ring} \\
+9 & \leanname{p09\_pares} & $\forall m,n\in\mathbb{Z}$: $(mn=6 \wedge m+n=5)\iff \{m,n\}=\{2,3\}$ & \leanname{linear\_combination}, \leanname{omega} \\
+10 & \leanname{p10\_trinomio} & $\forall x\in\mathbb{R}$: $x^2-8x+12=(x-2)(x-6)$ & \leanname{ring} \\
+10 & \leanname{p10\_pares} & $\forall m,n\in\mathbb{Z}$: $(mn=12 \wedge m+n=-8)\iff \{m,n\}=\{-2,-6\}$ & \leanname{linear\_combination}, \leanname{omega} \\
+11 & \leanname{p11\_ecuacion} & $\forall x\in\mathbb{R},\ \tfrac{1}{3}x+4=0\iff x=-12$ & \leanname{linarith} \\
+11 & \leanname{p11\_lectura\_alternativa} & $\forall x\in\mathbb{R}$ con $x\neq 0$: \mbox{$\tfrac{1}{3x}+4=0\iff x=-\tfrac{1}{12}$} & \leanname{field\_simp}, \leanname{linarith} \\
+12 & \leanname{p12\_ecuacion} & $\forall x\in\mathbb{R},\ 12x-5-4x=3x-10\iff x=-1$ & \leanname{linarith} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\caption{Puntos 13 a 20: diagrama de Venn, ángulos, polinomios y el circo.}
+\label{tab:lean-3}
+\begin{tabularx}{\textwidth}{@{}c N Y T@{}}
+\toprule
+Punto & Teorema en Lean & Enunciado verificado & Táctica principal \\
+\midrule
+13--15 & \leanname{p13\_15\_venn} & $\forall x_s,y_s,z_s\in\mathbb{N}$: si $x_s+10+8+20=60$, $y_s+10+8+15=40$ y $x_s+y_s+z_s+10+20+15+8+20=120$, entonces $x_s=22$, $y_s=7$, $z_s=18$ & \leanname{omega} \\
+13--15 & \leanname{p13\_15\_consistencia} & $22+10+8+20=60$, $7+10+8+15=40$ y la suma de las ocho regiones es $120$ & \leanname{decide} \\
+13--15 & \leanname{p13\_15\_venn\_conjuntos} & Para conjuntos finitos cualesquiera $X,Y,Z\subseteq U$ con $|U|=120$, $|X|=60$, $|Y|=40$ y las regiones $10,8,20,15$ y $20$ (fuera) del diagrama: solo X tiene $22$, solo Y $7$ y solo Z $18$ elementos & \leanname{card\_sdiff\_\allowbreak add\_card\_inter}, \leanname{omega} \\
+16 & \leanname{p16\_alternos\_externos} & Con los ocho ángulos modelados por (recta, arriba/abajo, izquierda/derecha): $x,y$ son alternos externos $\iff \{x,y\}=\{a,h\}$ o $\{x,y\}=\{b,g\}$ & \leanname{decide} (64 casos) \\
+16 & \leanname{p16\_alternos\_internos} & Contraste: alternos internos $\iff \{x,y\}=\{c,f\}$ o $\{x,y\}=\{d,e\}$ & \leanname{decide} \\
+17 & \leanname{p17\_suma} & $(a+3b)+(2a+3b)+(4b+2ab)=3a+10b+2ab$ & \leanname{ring} \\
+18 & \leanname{p18\_semejantes} & $6x^2-4x^2+x^2=3x^2$ & \leanname{ring} \\
+19 & \leanname{p19\_suma} & $(3x^3+4x-5)+(3x^3-2x^2+5x)=6x^3-2x^2+9x-5$ & \leanname{ring} \\
+20 & \leanname{p20\_circo} & $\forall n\in\mathbb{N},\ 4500n+10000n=188500\iff n=13$ & \leanname{omega} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\caption{Puntos 21 a 24: conjuntos numéricos, racionales e irracionales.}
+\label{tab:lean-4}
+\begin{tabularx}{\textwidth}{@{}c N Y T@{}}
+\toprule
+Punto & Teorema en Lean & Enunciado verificado & Táctica principal \\
+\midrule
+21a & \leanname{p21\_a\_falsa} & $\neg\,(\forall x\in\mathbb{R},\ x\notin\mathbb{I})$ (testigo: $\sqrt{2}$) & \leanname{irrational\_\allowbreak sqrt\_two} \\
+21b & \leanname{p21\_b\_falsa} & $\neg\,(\forall x\in\mathbb{R},\ x\in\mathbb{I})$ (testigo: $1$) & \leanname{not\_irrational\_one} \\
+21c & \leanname{p21\_c\_verdadera} & $\forall x\in\mathbb{R}$: $(x\in\mathbb{Q}\vee x\in\mathbb{I})\wedge\neg(x\in\mathbb{Q}\wedge x\in\mathbb{I})$ & \leanname{by\_cases} \\
+21d & \leanname{p21\_d\_falsa} & $\neg\,(\forall q\in\mathbb{Q},\ \exists z\in\mathbb{Z},\ z=q)$ (testigo: $\tfrac{1}{2}$) & \leanname{push\_cast}, \leanname{omega} \\
+22a & \leanname{p22\_a\_enteros\_racionales} & $\forall z\in\mathbb{Z},\ z\in\mathbb{Q}$ & \leanname{push\_cast} \\
+22a & \leanname{p22\_a\_falsa} & $\neg\,(\exists z\in\mathbb{Z},\ z\notin\mathbb{Q})$ & término directo \\
+22b & \leanname{p22\_b\_verdadera} & $\mathbb{Q}\subseteq\mathbb{R}$ y $q\mapsto q$ es inyectiva & \leanname{Rat.cast\_injective} \\
+22c & \leanname{p22\_c\_verdadera} & $\forall n\in\mathbb{N}$: $n\in\mathbb{Z}$ y $n\in\mathbb{Q}$ (como números reales) & \leanname{push\_cast} \\
+22d & \leanname{p22\_d\_verdadera} & $\forall x\in\mathbb{R},\ \neg(x\in\mathbb{I}\wedge x\in\mathbb{Q})$ & \leanname{rintro} \\
+23c & \leanname{p23\_tres\_cuartos} & $\tfrac{3}{4}\notin\mathbb{I}$ & \leanname{Rat.not\_irrational} \\
+23a & \leanname{p23\_raiz\_dos} & $\sqrt{2}\in\mathbb{I}$ & \leanname{irrational\_\allowbreak sqrt\_two} \\
+23b & \leanname{p23\_pi} & $\pi\in\mathbb{I}$ & \leanname{irrational\_pi} \\
+23d & \leanname{p23\_e\_irracional} & $e\in\mathbb{I}$ (demostrado en el proyecto: argumento de Fourier) & \leanname{Real.exp\_bound\textquotesingle}, \leanname{omega} \\
+24d & \leanname{p24\_raiz\_cinco} & $\sqrt{5}\in\mathbb{I}$ & \leanname{Nat.Prime.\allowbreak irrational\_sqrt} \\
+24a & \leanname{p24\_siete\_medios} & $\tfrac{7}{2}\notin\mathbb{I}$ & \leanname{Rat.not\_irrational} \\
+24b & \leanname{p24\_cero\_setenta\_y\_cinco} & $0{,}75\notin\mathbb{I}$ & \leanname{norm\_num} \\
+24c & \leanname{p24\_periodico} & $0{,}333\ldots=\sum_{n\ge 0}\tfrac{3}{10^{n+1}}=\tfrac{1}{3}$ & \leanname{tsum\_geometric\_\allowbreak of\_lt\_one} \\
+24c & \leanname{p24\_periodico\_racional} & $\sum_{n\ge 0}\tfrac{3}{10^{n+1}}\notin\mathbb{I}$ & \leanname{Rat.not\_irrational} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\needspace{16\baselineskip}
+\bloque{Ejemplo de código}
+Así se ve un teorema (punto~\ref{punto:12}), escrito aquí con la sintaxis ASCII equivalente de Lean
+(\texttt{Real} por $\mathbb{R}$, \texttt{<->} por $\iff$):
+\begin{verbatim}
+theorem p12_ecuacion (x : Real) :
+    12 * x - 5 - 4 * x = 3 * x - 10 <-> x = -1 := by
+  constructor
+  . intro h      -- si x cumple la ecuacion...
+    linarith     -- ...despejar da x = -1
+  . intro h      -- y si x = -1...
+    rw [h]       -- ...se reemplaza
+    norm_num     -- ...y se comprueba la cuenta
+\end{verbatim}
